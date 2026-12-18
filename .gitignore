@@ -1,0 +1,14 @@
+# Local secrets & environment files (never commit!)
+.env
+.env.*
+*.env
+*.pem
+*.p12
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

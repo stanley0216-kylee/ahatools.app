@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Zero-Upload Security](../architecture/zero-upload-security.md)
 
-# Text & Writing Tools (`text` — 14 Tools)
+# Text & Writing Tools (`text` — 17 Tools)
 
-All 14 text, encoding, diff, formatting, and speech utilities operate strictly inside browser RAM — **zero text payloads transmitted, zero telemetry, zero persisted documents**. Voice features (`text-to-speech`, `speech-to-text`) use OS/browser-native Web Speech engines with explicit error classification and strict character caps.
+All 17 text, encoding, diff, formatting, and speech utilities operate strictly inside browser RAM — **zero text payloads transmitted, zero telemetry, zero persisted documents**. Voice features (`text-to-speech`, `speech-to-text`) use OS/browser-native Web Speech engines with explicit error classification and strict character caps.
 
 ## Quick Index
 
@@ -22,6 +22,9 @@ All 14 text, encoding, diff, formatting, and speech utilities operate strictly i
 | `MOD-036` | [Speech to Text Dictation](#12-speech-to-text-dictation-mod-036) | `SpeechRecognition` / `webkitSpeechRecognition`, Clipboard | `50,000` transcript chars | [Open](https://ahatools.app/en/tools/speech-to-text/) |
 | `MOD-037` | [Add Line Numbers & Affixes](#13-add-line-numbers--affixes-mod-037) | Pure formatter (`1.`, `a)`, `I)`, `001`), Clipboard | `200,000` chars / `20,000` lines / Roman `<= 3,999` | [Open](https://ahatools.app/en/tools/add-line-numbers/) |
 | `MOD-038` | [Fullwidth ↔ Halfwidth Converter](#14-fullwidth--halfwidth-converter-mod-038) | Exact 95-pair ASCII/CJK table, Clipboard | `200,000` Unicode code points | [Open](https://ahatools.app/en/tools/fullwidth-halfwidth-converter/) |
+| `MOD-176` | [Korean Romanizer](#15-korean-romanizer-mod-176) | Official 2000 Ch. 2 spelling tables, Clipboard | `400` Unicode code points | [Open](https://ahatools.app/en/tools/korean-romanizer/) |
+| `MOD-177` | [Korean English Typo Converter](#16-korean-english-typo-converter-mod-177) | Two-beolsik IME automaton, Clipboard | `2,000` characters | [Open](https://ahatools.app/en/tools/ko-en-typo-converter/) |
+| `MOD-182` | [Number to Words & Check Amount](#17-number-to-words--check-amount-mod-182) | Single `BigInt` 3-script formatter, Clipboard | `40` chars / `20` integer digits | [Open](https://ahatools.app/en/tools/number-to-words-currency/) |
 
 ---
 
@@ -204,3 +207,42 @@ Convert CJK fullwidth ASCII/punctuation (`U+FF01..U+FF5E`) and ideographic space
 - **Input Caps & Refusal Policy:** Up to **200,000 Unicode code points**. **1 named refusal** (`overChars`).
 - **Storage & Privacy Boundary:** RAM-only; zero persistence.
 - **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 15. Korean Romanizer (`MOD-176`)
+> **Live:** [https://ahatools.app/en/tools/korean-romanizer/](https://ahatools.app/en/tools/korean-romanizer/) · **KR:** 한글 로마자 변환기
+
+Convert Hangul syllable by syllable into the official Revised Romanization of Korean (Notification No. 2000-8, amended 2014) spelling tables, with per-syllable initials and surname convention notes.
+
+- **Execution Engine / Web API:** Pure Unicode Hangul decomposition + Chapter 2 spelling tables + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Applies before-vowel consonant movement (`gapsi`, `ilgeo`, `hangugeo`) and intra-word double-`l` (`ulleung`, `mulli`); explicitly discloses that Chapter 3 dictionary-dependent pronunciation respelling is excluded (`sinra`, `jongro`); prints `Gim/Kim`, `I/Lee`, `Bak/Park` notes without altering output; passes Latin, digits, punctuation, and Hanja through untouched.
+- **Input Caps & Refusal Policy:** Up to **400 Unicode code points** per run (`0` silent truncation). **1 named refusal** (`tooLong`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads or history; exports as `ahatools-korean-romanizer.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers, offline after load.
+
+---
+
+## 16. Korean English Typo Converter (`MOD-177`)
+> **Live:** [https://ahatools.app/en/tools/ko-en-typo-converter/](https://ahatools.app/en/tools/ko-en-typo-converter/) · **KR:** 한영 오타 변환기
+
+Restore Hangul typed on an English keyboard (e.g., `gkrry` → `학교`) or convert Hangul back into exact Latin keystrokes using a deterministic two-beolsik IME automaton.
+
+- **Execution Engine / Web API:** Pure two-beolsik IME state machine + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Handles compound jamo, delayed final consonants, and silent `ㅇ` with no dictionary guessing; supports Auto, forced Latin-to-Hangul, and forced Hangul-to-Latin modes while leaving digits, spaces, and punctuation intact; includes a 26-key reference table.
+- **Input Caps & Refusal Policy:** Up to **2,000 characters** per conversion. **1 named refusal** (`tooLong`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-ko-en-typo-converter.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 17. Number to Words & Check Amount (`MOD-182`)
+> **Live:** [https://ahatools.app/en/tools/number-to-words-currency/](https://ahatools.app/en/tools/number-to-words-currency/) · **KR:** 금액 한글·한자·영문 변환기
+
+Generate all three contract/cheque amount readings from one exact `BigInt`: Korean words (`일금 ... 원 정`), formal anti-fraud or plain Hanja (`金 ... 圓 整`), and uppercase English short-scale cheque wording (`DOLLAR`/`DOLLARS` + `ONLY`).
+
+- **Execution Engine / Web API:** Single `BigInt` integer parser + three deterministic word walkers + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Avoids IEEE 754 `2^53` precision loss; preserves spoken `일` prefix before `십`/`백`/`천` in Korean; switches formal `갖은자` (`壹, 貳, 參`) vs plain (`一, 二, 三`) Hanja over identical grouping; omits `AND` in English cheque wording to deter alterations.
+- **Input Caps & Refusal Policy:** Up to **40 characters** typed and **20 integer digits** (up through Korean `경` / ninety-nine quintillion); whole won only (all-zero tails like `12.00` accepted; nonzero fractions and negatives declined without rounding). **6 named refusals** (`empty`, `tooLong`, `badFormat`, `negativeAmount`, `fractionalWon`, `outOfRange`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-number-to-words-currency.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers, offline after load.

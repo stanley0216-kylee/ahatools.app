@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Unit & Measurement Converters (`unit` — 8 Tools)
+# Unit & Measurement Converters (`unit` — 10 Tools)
 
-All 8 converters execute via **exact `BigInt` decimal fractions** (`lib/units/factors` and `BigInt` arithmetic) with user-selectable rounding width (`<= 3` decimal places where configurable). Every numeric box accepts plain ASCII decimals up to **16 characters** (`<= 6` integer digits and `<= 6` fractional digits; commas, scientific notation, and inline unit suffixes are refused cleanly instead of misparsed).
+All 10 converters execute via **exact `BigInt` decimal fractions** (`lib/units/factors` and `BigInt` arithmetic) with user-selectable rounding width (`<= 3` decimal places where configurable). Every numeric box accepts plain ASCII decimals up to **16 characters** (`<= 6` integer digits and `<= 6` fractional digits; commas, scientific notation, and inline unit suffixes are refused cleanly instead of misparsed).
 
 ## Quick Index
 
@@ -16,6 +16,8 @@ All 8 converters execute via **exact `BigInt` decimal fractions** (`lib/units/fa
 | `MOD-064` | [Speed & Pressure Converter](#6-speed--pressure-converter-mod-064) | `BigInt` exact rational (`lib/units/factors`) | Reciprocal `min/km` pace, `0` pace refusal | [Open](https://ahatools.app/en/tools/speed-pressure-converter/) |
 | `MOD-065` | [Data Storage Converter](#7-data-storage-converter-mod-065) | `BigInt` exact rational (`lib/units/factors`) | Decimal SI (`KB..TB`) & binary IEC (`KiB..TiB`) + transfer ETA | [Open](https://ahatools.app/en/tools/data-storage-converter/) |
 | `MOD-066` | [Shoe Size Converter](#8-shoe-size-converter-mod-066) | `BigInt` exact formula mapper | Korean mm ↔ US M/W, UK, EU, JP (`>= 200 mm`) | [Open](https://ahatools.app/en/tools/clothing-shoe-size-chart/) |
+| `MOD-166` | [Fraction Inch Calculator](#9-fraction-inch-calculator-mod-166) | `BigInt` rational inch arithmetic | 9-digit parts, 40 chars, 12-in ruler | [Open](https://ahatools.app/en/tools/fraction-inch-calculator/) |
+| `MOD-180` | [Ring Size Converter](#10-ring-size-converter-mod-180) | Pure formula + KR/EU/US charts | Value `> 0` to `1,000`, 16 chars | [Open](https://ahatools.app/en/tools/ring-size-converter/) |
 
 ---
 
@@ -119,4 +121,30 @@ Convert bidirectionally between Korean foot length (`mm`) and US (Men / Women), 
 - **Standards & Processing Rules:** Rounds outputs transparently to the nearest standard retail half/whole size step while printing reference size guidance alongside brand variance disclosures.
 - **Input Caps & Refusal Policy:** Plain decimal up to **16 characters** (`MIN_FOOT_MM = 200`); select sizing system from dropdown rather than inline `W`/`M` letters. **3 named refusals** (`unparsable`, `negative`, `tooSmall`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero persistence.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 9. Fraction Inch Calculator (`MOD-166`)
+> **Live:** [https://ahatools.app/en/tools/fraction-inch-calculator/](https://ahatools.app/en/tools/fraction-inch-calculator/) · **KR:** 분수 인치 계산기
+
+Add, subtract, multiply, and divide fractional inches with exact `BigInt` rational math, showing mixed numbers, decimal inches, `mm`, `cm`, `ft`, nearest `1/16`/`1/32`/`1/64` snaps, and a visual 12-inch ruler strip.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Preserves exact reduced fractions (e.g., `3 5/16 + 1 7/8 = 5 3/16`), converts simultaneously to metric/feet up to **6 decimal places**, and clearly marks rounded snap rows (`1/16`, `1/32`, `1/64`).
+- **Input Caps & Refusal Policy:** Up to **40 characters** total, **9 digits** per fraction part (`8` fractional decimal digits). **5 named refusals** (`tooLong`, `badFormat`, `badDenominator`, `outOfRange`, `divZero`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-fraction-inch-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 10. Ring Size Converter (`MOD-180`)
+> **Live:** [https://ahatools.app/en/tools/ring-size-converter/](https://ahatools.app/en/tools/ring-size-converter/) · **KR:** 반지 호수 변환기
+
+Convert one circumference or diameter measurement into KR, EU, and US ring sizes, plus dedicated hat and belt desks with both belt-fit conventions disclosed.
+
+- **Execution Engine / Web API:** Pure numeric conversion formulas + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Maps circumference/diameter (e.g., `54 mm` → KR 13, EU 54, US 6 3/4) with exact and quarter-step values; shows KR 2–13 reference chart computed live and discloses belt conventions (jeans `+2 in`, tailor `+15 cm`).
+- **Input Caps & Refusal Policy:** Values **`> 0` up to `1,000`**, max **16 characters**; derived values displayed to **2 decimal places**. **2 named refusals** (`notNumber`, `outOfRange`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-ring-size-converter.txt`.
 - **Device Compatibility:** Full support across desktop and mobile browsers.

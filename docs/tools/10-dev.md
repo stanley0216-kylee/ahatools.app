@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Zero-Upload Security](../architecture/zero-upload-security.md)
 
-# QR, Security, Developer & Simulation Benches (`dev` — 22 Tools)
+# QR, Security, Developer & Simulation Benches (`dev` — 23 Tools)
 
-The 22 developer, encoding, crypto, formatting, SEO, finance, and human/timing benches enforce strict specification parsing, Web Crypto randomness, exact integer arithmetic, and bounded **`<= 128 B` – `2 KiB` settings-only storage keys** (never persisting payloads, secrets, URLs, or financial numbers).
+The 23 developer, encoding, crypto, formatting, SEO, finance, and human/timing benches enforce strict specification parsing, Web Crypto randomness, exact integer arithmetic, and bounded **`<= 128 B` – `2 KiB` settings-only storage keys** (never persisting payloads, secrets, URLs, or financial numbers).
 
 ## Quick Index
 
@@ -30,6 +30,7 @@ The 22 developer, encoding, crypto, formatting, SEO, finance, and human/timing b
 | `MOD-110` | [Reaction Time Test](#20-reaction-time-test-mod-110) | Whole-ms trials, Half-up stats, 9 fixed buckets | *(none)* | [Open](https://ahatools.app/en/tools/reaction-time-test/) |
 | `MOD-111` | [Memory Pattern Test](#21-memory-pattern-test-mod-111) | Crypto seed → deterministic grid walk & Half-up stats | `at.mp.v1` | [Open](https://ahatools.app/en/tools/memory-pattern-test/) |
 | `MOD-112` | [Morse Code Translator](#22-morse-code-translator-mod-112) | ITU-R M.1677-1 + PARIS ms ledger + 600 Hz Web Audio | `at.mc.v1` | [Open](https://ahatools.app/en/tools/morse-code-translator/) |
+| `MOD-146` | [Cron Expression Parser](#23-cron-expression-parser-mod-146) | Pure 5/6-field Vixie-cron scanner (UTC & KST) | *(none)* | [Open](https://ahatools.app/en/tools/cron-expression-parser/) |
 
 ---
 
@@ -316,3 +317,16 @@ Bidirectional ITU-R M.1677-1 International Morse converter (53 entries) with PAR
 - **Input Caps & Refusal Policy:** Max **2,000 code points**, **65,536 UTF-8 bytes**, **5–60 WPM**, code tokens `<= 7` marks. **11 named refusals**.
 - **Storage & Privacy Boundary:** Direction/speed chip only under **`at.mc.v1`**.
 - **Device Compatibility:** Works across all browsers; gracefully disables only audio playback if Web Audio is unavailable.
+
+---
+
+## 23. Cron Expression Parser (`MOD-146`)
+> **Live:** [https://ahatools.app/en/tools/cron-expression-parser/](https://ahatools.app/en/tools/cron-expression-parser/) · **KR:** 크론 표현식 파서
+
+Parse any 5- or 6-field cron expression and compute the next ten run times simultaneously in UTC and KST using classic Vixie-cron rules.
+
+- **Execution Engine / Web API:** Pure deterministic cron tokenizer/scanner + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Implements classic Vixie-cron **DOM OR DOW** semantics when both fields are restricted; supports steps, ranges, comma lists, `7` as Sunday, named months (`JAN–DEC`), named weekdays (`SUN–SAT`), and exclusive start moment (explicit one-click `Use current time` avoids silent clock dependency).
+- **Input Caps & Refusal Policy:** Expressions up to **96 characters**, start moment (`YYYY-MM-DD HH:MM`) up to **32 characters**, scans up to **12 years ahead** for 10 upcoming runs (minute precision in 5-field, second precision in 6-field). **8 named refusals** (`tooLong`, `badFieldCount`, `badToken`, `outOfRange`, `badRange`, `stepZero`, `never`, `badFrom`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads; exports as `ahatools-cron-expression-parser.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers, offline after load.

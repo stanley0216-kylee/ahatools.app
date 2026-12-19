@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Media & WASM](../architecture/media-wasm-engines.md)
 
-# Hardware, Audio & Input Diagnostics (`diagnostics` — 9 Tools)
+# Hardware, Audio & Input Diagnostics (`diagnostics` — 13 Tools)
 
-All 9 audio, microphone, display, keyboard, mouse, and touchscreen test benches synthesize signals and measure input events **strictly inside the local browser session** — **zero microphone audio recorded or sent remotely, zero keystrokes logged, zero external assets**. Every sound generator enforces an **80% / 85% hardware output ceiling** (`0.8` gain limiter) to protect ears and speakers.
+All 13 audio, microphone, screen capture, display, keyboard, mouse, and touchscreen test benches synthesize/capture signals and measure input events **strictly inside the local browser session** — **zero media uploaded remotely, zero keystrokes logged, zero external assets**. Every tone generator enforces an **80% / 85% hardware output ceiling** (`0.8` gain limiter) to protect ears and speakers.
 
 ## Quick Index
 
@@ -17,6 +17,10 @@ All 9 audio, microphone, display, keyboard, mouse, and touchscreen test benches 
 | `MOD-080` | [Dead Pixel Test](#7-dead-pixel-test-mod-080) | Full-screen 8-color Canvas/viewport fields + fault marks | `at.dpt.v1` | [Open](https://ahatools.app/en/tools/dead-pixel-test/) |
 | `MOD-081` | [Metronome & 440 Hz Tuner](#8-metronome--440-hz-tuner-mod-081) | Web Audio clock lookahead + `getUserMedia` YIN pitch detector | `at.mt.v1` | [Open](https://ahatools.app/en/tools/metronome-tuner/) |
 | `MOD-082` | [Touchscreen Dead-Zone Test](#9-touchscreen-dead-zone-test-mod-082) | Multi-touch `PointerEvent` grid + stroke trail tracker | `at.tst.v1` | [Open](https://ahatools.app/en/tools/touchscreen-tester/) |
+| `MOD-125` | [Audio Trimmer & Fade](#10-audio-trimmer--fade-mod-125) | `AudioContext.decodeAudioData`, 16-bit PCM WAV, Canvas | *(none)* | [Open](https://ahatools.app/en/tools/audio-trimmer-cutter/) |
+| `MOD-133` | [Screen Recorder](#11-screen-recorder-mod-133) | `getDisplayMedia`, `MediaRecorder` (video-only WebM/MP4) | *(none)* | [Open](https://ahatools.app/en/tools/screen-recorder/) |
+| `MOD-134` | [Voice Recorder](#12-voice-recorder-mod-134) | `getUserMedia`, `AudioContext`, mono 16-bit WAV | *(none)* | [Open](https://ahatools.app/en/tools/voice-recorder/) |
+| `MOD-188` | [Mouse CPS Test](#13-mouse-cps-test-mod-188) | `pointerdown` timestamps, `BigInt`, wheel health | *(none)* | [Open](https://ahatools.app/en/tools/mouse-cps-test/) |
 
 ---
 
@@ -134,3 +138,55 @@ Sweep fingers across a `48`, `96`, or `192`-cell full-screen grid to map touch c
 - **Input Caps & Refusal Policy:** Grid sizes **48 / 96 / 192 cells**, tracks up to **20 simultaneous pointers**, **240-point** rolling stroke trail, auto-freezes after **30 minutes** (`1,800,000 ms`). **3 named refusals** (`badMode`, `badGridDensity`, `badShowNumbers`).
 - **Storage & Privacy Boundary:** Persists test grid preferences under **`at.tst.v1`** (`<= 16,384` bytes).
 - **Device Compatibility:** Designed specifically for smartphones, tablets, and touchscreen laptops.
+
+---
+
+## 10. Audio Trimmer & Fade (`MOD-125`)
+> **Live:** [https://ahatools.app/en/tools/audio-trimmer-cutter/](https://ahatools.app/en/tools/audio-trimmer-cutter/) · **KR:** 오디오 자르기 및 페이드
+
+Decode MP3, AAC, OGG, FLAC, or WAV via the browser's own codecs, slice millisecond sample ranges, apply linear fade-in/out ramps, and export lossless 16-bit PCM RIFF WAV (`ahatools-audio-trim.wav`).
+
+- **Execution Engine / Web API:** `AudioContext.decodeAudioData` + HTML5 Canvas 2D waveform + custom 44-byte RIFF WAV writer + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Converts ms bounds to rounded integer sample positions; multiplies overlapping linear fades; clamps samples to signed 16-bit PCM via round-half-away; intentionally excludes lossy MP3 encoding (no heavy WASM encoder or server upload); preview plays raw un-faded cut.
+- **Input Caps & Refusal Policy:** Input up to **50 MB** (`50,000,000 B`), decoded Float32 buffer up to **300 MB**, exported WAV up to **50 MB**; fades up to **5,000 ms** per side; sample rates **8,000–192,000 Hz** (mono/stereo). **12 named refusals** (`unsupported`, `decodeFailed`, `emptyAudio`, `overDecoded`, `badAudio`, `overFileCap`, `badRange`, `emptySelection`, `endPastDuration`, `fadeRange`, `fadeOverlap`, `overExport`) + `noFile` idle state.
+- **Storage & Privacy Boundary:** Ephemeral tab RAM only; zero uploads or persistence.
+- **Device Compatibility:** Works across modern desktop and mobile browsers (supported input codecs depend on the host browser).
+
+---
+
+## 11. Screen Recorder (`MOD-133`)
+> **Live:** [https://ahatools.app/en/tools/screen-recorder/](https://ahatools.app/en/tools/screen-recorder/) · **KR:** 화면 녹화기
+
+Record a screen, window, or browser tab chosen in the native picker as video-only WebM or MP4 kept entirely in tab memory until downloaded.
+
+- **Execution Engine / Web API:** `navigator.mediaDevices.getDisplayMedia` + `MediaRecorder` + `performance.now` + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Requests **video only** (zero audio track); negotiates containers in fixed priority (`VP9 WebM` → `VP8 WebM` → `WebM` → `MP4`) with no transcoding; full mechanical teardown stops every `MediaStreamTrack`, clears chunks, and cancels timers on stop/reset.
+- **Input Caps & Refusal Policy:** Requires HTTPS or `localhost` and picker approval; auto-stops at **30 minutes** (`1,800,000 ms`) and caps at **500 MB** (`500,000,000 B`). **12 named refusals** (`unsupported`, `insecureContext`, `noMime`, `permissionDenied`, `noDisplay`, `captureBusy`, `alreadyRecording`, `recorderFailed`, `badElapsed`, `overDuration`, `overBudget`, `emptyRecording`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; metadata sheet exports as `ahatools-screen-recorder.txt`.
+- **Device Compatibility:** Designed for modern desktop Chrome, Edge, and Firefox (mobile browsers generally lack `getDisplayMedia`).
+
+---
+
+## 12. Voice Recorder (`MOD-134`)
+> **Live:** [https://ahatools.app/en/tools/voice-recorder/](https://ahatools.app/en/tools/voice-recorder/) · **KR:** 음성 녹음기
+
+Capture mono microphone audio inside the tab and assemble a 16-bit PCM RIFF WAV (`ahatools-voice-recording.wav`) at the device's native hardware sample rate with instant track release.
+
+- **Execution Engine / Web API:** `navigator.mediaDevices.getUserMedia` + `AudioContext` + 44-byte RIFF WAV writer + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Captures mono with **zero resampling** (preserves real hardware rate, typically `48 kHz` or `44.1 kHz`); uses one unified teardown path on Stop, Reset, and page exit so the browser mic indicator shuts off immediately; disables hidden background recording.
+- **Input Caps & Refusal Policy:** Auto-stops at **60 minutes** (`3,600,000 ms`) or **200 MB** (`200,000,000 B`, ~35 min at 48 kHz mono); rates **8,000–192,000 Hz**. **12 named refusals** (`unsupported`, `insecureContext`, `permissionDenied`, `noMic`, `micBusy`, `alreadyRecording`, `recorderFailed`, `badElapsed`, `badAudio`, `overDuration`, `overBudget`, `emptyRecording`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads, transcription, or persistence.
+- **Device Compatibility:** Requires HTTPS or `localhost` and microphone permission on desktop and mobile browsers.
+
+---
+
+## 13. Mouse CPS Test (`MOD-188`)
+> **Live:** [https://ahatools.app/en/tools/mouse-cps-test/](https://ahatools.app/en/tools/mouse-cps-test/) · **KR:** 마우스 CPS 테스트
+
+Measure clicks per second by timestamping every `pointerdown` event over exact elapsed milliseconds, reporting peak second, shortest interval, and scroll-wheel encoder health.
+
+- **Execution Engine / Web API:** `pointerdown` + monotonic `performance.now` + `BigInt` integer rounding + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Divides click count by actual elapsed ms rounded Half-up to 2 decimals; supports `Space`/`Enter` on focused pad; wheel tab evaluates raw `deltaY` and flags `Spiky` when >=10 events contain a delta `> 3×` the prior nonzero magnitude.
+- **Input Caps & Refusal Policy:** Windows of **1 / 5 / 10 / 30 / 60 s**; max **1,000 wheel samples** (`WHEEL_MIN_EVENTS = 10`, `WHEEL_JUMP_FACTOR = 3`). **7 named refusals** (`badMode`, `badTimestamps`, `badElapsed`, `overDuration`, `noDuration`, `badWheel`, `tooManyWheel`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes stored); strict `32 px` ad-clearance layout rule around pad and action keys; exports `ahatools-mouse-cps-test.txt`.
+- **Device Compatibility:** Full desktop, tablet, and touch support.

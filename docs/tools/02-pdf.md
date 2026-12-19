@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Media & WASM](../architecture/media-wasm-engines.md)
 
-# PDF & Document Tools (`pdf` — 10 Tools)
+# PDF & Document Tools (`pdf` — 15 Tools)
 
-All 10 PDF utilities run completely inside browser RAM using lazy-loaded, self-hosted `pdf-lib`, `@cantoo/pdf-lib`, and `pdfjs-dist` workers — **zero server upload, zero document queue, zero retention**. Files larger than **50 MB** (`50,000,000 bytes`) trigger a confirmation prompt via `Dropzone` before loading; restricted in-app WebViews automatically route exports <= 8 MB through chunked Data URIs and guide larger documents to a system browser.
+All 15 PDF utilities run completely inside browser RAM using lazy-loaded, self-hosted `pdf-lib`, `@cantoo/pdf-lib`, and `pdfjs-dist` workers — **zero server upload, zero document queue, zero retention**. Files larger than **50 MB** (`50,000,000 bytes`) trigger a confirmation prompt via `Dropzone` before loading; restricted in-app WebViews automatically route exports <= 8 MB through chunked Data URIs and guide larger documents to a system browser.
 
 ## Quick Index
 
@@ -18,6 +18,11 @@ All 10 PDF utilities run completely inside browser RAM using lazy-loaded, self-h
 | `MOD-022` | [PDF Password](#8-pdf-password-mod-022) | `@cantoo/pdf-lib`, Web Crypto, File/Blob | 120 MB / 200 pages / 127B password | [Open](https://ahatools.app/en/tools/protect-pdf/) |
 | `MOD-023` | [PDF Metadata](#9-pdf-metadata-mod-023) | `pdf-lib`, File/Blob | 120 MB / 200 pages / 500-char field | [Open](https://ahatools.app/en/tools/pdf-metadata/) |
 | `MOD-024` | [Printable Paper Generator](#10-printable-paper-generator-mod-024) | `pdf-lib`, Canvas 2D, File/Blob | 20 vector pages / pure geometry | [Open](https://ahatools.app/en/tools/printable-paper-generator/) |
+| `MOD-119` | [Signature & Seal Maker](#11-signature--seal-maker-mod-119) | Canvas 2D, `pdf-lib`, File/Blob | 20,000 pts / 20-char seal / A4 card | [Open](https://ahatools.app/en/tools/online-signature-maker/) |
+| `MOD-135` | [PDF Compressor](#12-pdf-compressor-mod-135) | `pdfjs-dist`, `pdf-lib`, Canvas 2D, `BigInt` | 50 MB soft / 120 MB hard / 40 pages | [Open](https://ahatools.app/en/tools/pdf-compressor/) |
+| `MOD-136` | [Sign PDF](#13-sign-pdf-mod-136) | `pdf-lib`, Canvas 2D, File/Blob | 50 MB soft / 120 MB hard / 60-char label | [Open](https://ahatools.app/en/tools/sign-pdf/) |
+| `MOD-143` | [Invoice PDF Generator](#14-invoice-pdf-generator-mod-143) | `pdf-lib`, `BigInt` rational math, File/Blob | 20 line items / WinAnsi check / A4 PDF | [Open](https://ahatools.app/en/tools/invoice-pdf-generator/) |
+| `MOD-144` | [Resume PDF Builder](#15-resume-pdf-builder-mod-144) | Print-to-PDF CSS + canonical JSON export | 8 roles / 6 edu / 6 skills / A4 & Letter | [Open](https://ahatools.app/en/tools/resume-pdf-builder/) |
 
 ---
 
@@ -148,3 +153,68 @@ Generate clean, print-ready vector PDF stationery (graph grid, Cornell notes, or
 - **Input Caps & Refusal Policy:** Up to **20 pages** per PDF with validated millimeter margins and spacing bounds. **8 named refusals** (`badPages`, `overPages`, `badMargin`, `badSpacing`, `noFit`, `writeFail`, `pagesChanged`, `sizeChanged`).
 - **Storage & Privacy Boundary:** Ephemeral browser RAM only; zero persistence.
 - **Device Compatibility (PC / Tablet / Mobile):** Full support across PC, tablet, and mobile browsers with crisp vector printing at any printer DPI.
+
+---
+
+## 11. Signature & Seal Maker (`MOD-119`)
+> **Live:** [https://ahatools.app/en/tools/online-signature-maker/](https://ahatools.app/en/tools/online-signature-maker/) · **KR:** 온라인 서명 및 도장 만들기
+
+Draw a signature with mouse or touch, or create a personal stamp seal in any script, and export a tightly trimmed transparent PNG (`ahatools-signature.png` / `ahatools-seal.png`) or a one-page A4 placement PDF card (`ahatools-signature.pdf`).
+
+- **Execution Engine / Web API:** HTML5 Canvas 2D + `pdf-lib` (`lib/pdf/save`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Trims drawn signatures tightly to ink bounds with transparent padding; exports A4 placement cards at 96 dpi with 36 pt margins and printed point coordinates; clearly labeled as a visual signature (not a PKI/cryptographic certificate).
+- **Input Caps & Refusal Policy:** Up to **20,000 stroke points** on an `800×300` pad; seal text up to **20 characters** (any script). **3 named refusals** (`tooLong`, `badPoint`, `tooManyPoints`).
+- **Storage & Privacy Boundary:** Ephemeral browser RAM only (`0` bytes persisted); zero uploads.
+- **Device Compatibility:** Smooth mouse and touch drawing across desktop, tablet, and mobile browsers.
+
+---
+
+## 12. PDF Compressor (`MOD-135`)
+> **Live:** [https://ahatools.app/en/tools/pdf-compressor/](https://ahatools.app/en/tools/pdf-compressor/) · **KR:** PDF 용량 줄이기
+
+Shrink PDFs locally either by re-rendering pages as JPEG at chosen DPI/quality (Raster mode) or repacking object streams to preserve selectable text (Repack mode), reporting exact byte math.
+
+- **Execution Engine / Web API:** Self-hosted `pdfjs-dist` + `pdf-lib` + Canvas 2D + `BigInt` exact byte math (`lib/pdf/save`).
+- **Standards & Processing Rules:** Offers Raster mode (`72 / 96 / 150 / 200 DPI`, JPEG quality `0.6 / 0.75 / 0.85`) and text-preserving Repack mode; **refuses output explicitly whenever the rebuilt PDF is not strictly smaller than the original**.
+- **Input Caps & Refusal Policy:** **50 MB soft cap** (confirm once) / **120 MB hard cap**; max **40 pages**; rendered page side capped at **4,096 px**. **9 named refusals** (`overBudget`, `overSoftCap`, `badPages`, `overPages`, `badDpi`, `badQuality`, `badPdf`, `renderFailed`, `notSmaller`).
+- **Storage & Privacy Boundary:** Ephemeral browser RAM only; zero uploads or retention.
+- **Device Compatibility:** Works across desktop and mobile; the 40-page / 4,096 px ceilings prevent mobile tab OOM.
+
+---
+
+## 13. Sign PDF (`MOD-136`)
+> **Live:** [https://ahatools.app/en/tools/sign-pdf/](https://ahatools.app/en/tools/sign-pdf/) · **KR:** PDF 서명
+
+Draw a signature, add an optional name or date label in any script, and embed both onto any PDF page using exact percentage-to-point coordinate mapping.
+
+- **Execution Engine / Web API:** `pdf-lib` + HTML5 Canvas 2D + File / Blob / Clipboard APIs (`lib/pdf/save`).
+- **Standards & Processing Rules:** Maps UI percentage positions accurately to PDF point coordinates while preserving aspect ratio; runs pre-flight checks rejecting clipped boxes and rotated pages; clearly labeled as a visual signature rather than a cryptographic digital signature.
+- **Input Caps & Refusal Policy:** **50 MB soft cap** / **120 MB hard cap**; labels up to **60 characters**. **10 named refusals** (`overBudget`, `overSoftCap`, `noSignature`, `badPage`, `rotatedPage`, `badPlacement`, `badImage`, `textTooLong`, `outsidePage`, `badPdf`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; sheet summary exports as `ahatools-sign-pdf.txt`.
+- **Device Compatibility:** Full desktop and mobile touch support.
+
+---
+
+## 14. Invoice PDF Generator (`MOD-143`)
+> **Live:** [https://ahatools.app/en/tools/invoice-pdf-generator/](https://ahatools.app/en/tools/invoice-pdf-generator/) · **KR:** 인보이스 PDF 생성기
+
+Build a line-item A4 invoice with quantities, unit prices, and any user-typed tax rate, choosing per-line or invoice-total rounding with the mode printed directly on the PDF.
+
+- **Execution Engine / Web API:** `pdf-lib` + `BigInt` exact rational math (`lib/math/rational`) + File / Blob / Clipboard APIs (`lib/pdf/save`).
+- **Standards & Processing Rules:** Uses integer-cent line math with disclosed Half-up rounding; lets users pick per-line or invoice-total tax rounding and prints the active rule directly on the generated A4 PDF; enforces explicit WinAnsi checking so missing glyph boxes never appear silently.
+- **Input Caps & Refusal Policy:** Up to **20 line items**; headers **60 chars**, descriptions **80 chars**; numbers up to **40 chars** (`15` integer / `10` fractional digits); tax rate `0–100%`. **10 named refusals** (`tooLong`, `tooManyItems`, `incompleteItem`, `badFormat`, `outOfRange`, `nonLatin`, `qtyNotPositive`, `priceNegative`, `pricePrecision`, `badTaxRate`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads, accounts, or watermarks.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 15. Resume PDF Builder (`MOD-144`)
+> **Live:** [https://ahatools.app/en/tools/resume-pdf-builder/](https://ahatools.app/en/tools/resume-pdf-builder/) · **KR:** 이력서 PDF 빌더
+
+Compose a single-column résumé sized for A4 or US Letter (`16 mm` margins), print or save directly to PDF via the browser, and export/reload a portable canonical JSON backup (`ahatools-resume-pdf-builder.json`).
+
+- **Execution Engine / Web API:** Browser print-to-PDF layout + canonical JSON serializer/parser + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Escapes all HTML output and restricts links strictly to `http://` and `https://`; rejects control characters and malformed JSON backups explicitly.
+- **Input Caps & Refusal Policy:** Up to **8 work roles**, **6 education entries**, **6 skill lines**; short fields **80 chars**, summary/notes **600 chars**, links **120 chars**. **6 named refusals** (`tooLong`, `tooManyEntries`, `noName`, `controlChar`, `badLink`, `badJson`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads or accounts.
+- **Device Compatibility:** Works offline after load across desktop and mobile browsers with native PDF printing.

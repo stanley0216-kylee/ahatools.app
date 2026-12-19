@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Date, Time & Calendar Tools (`datetime` — 8 Tools)
+# Date, Time & Calendar Tools (`datetime` — 10 Tools)
 
-All 8 calendar, business-day, lunar, world-time, epoch, and duration tools compute strictly in pure integer calendar/epoch arithmetic (`lib/datetime/*`), isolating clock lookups cleanly from computation so every result stays deterministic and verifiable.
+All 10 calendar, business-day, lunar, world-time, epoch, and duration tools compute strictly in pure integer calendar/epoch arithmetic (`lib/datetime/*`), isolating clock lookups cleanly from computation so every result stays deterministic and verifiable.
 
 ## Quick Index
 
@@ -16,6 +16,8 @@ All 8 calendar, business-day, lunar, world-time, epoch, and duration tools compu
 | `MOD-056` | [Unix Timestamp Converter](#6-unix-timestamp-converter-mod-056) | Exact epoch divider (`lib/datetime/epoch`) | Auto-detects `s` / `ms` / `us`, max 64 chars | [Open](https://ahatools.app/en/tools/unix-timestamp-converter/) |
 | `MOD-057` | [Time Duration Calculator](#7-time-duration-calculator-mod-057) | Signed integer-second adder (`lib/datetime/duration`) | Up to `999` rows / `20,000` chars | [Open](https://ahatools.app/en/tools/time-duration-calculator/) |
 | `MOD-058` | [ISO Week Number Calculator](#8-iso-week-number-calculator-mod-058) | ISO 8601 week math (`lib/datetime/iso`) | 52/53-week rules, Mon–Sun ranges | [Open](https://ahatools.app/en/tools/week-number-calculator/) |
+| `MOD-169` | [Pregnancy Due Date Calculator](#9-pregnancy-due-date-calculator-mod-169) | Integer-day Naegele math (`lib/datetime/iso`) | `1900–2199`, cycle `20–45` days | [Open](https://ahatools.app/en/tools/pregnancy-due-date-calculator/) |
+| `MOD-181` | [Lunar Birthday 10-Year Calendar](#10-lunar-birthday-10-year-calendar-mod-181) | KST lunisolar table (`1900–2050`), RFC 5545 `.ics` | Start year `1900–2041` (10-yr span) | [Open](https://ahatools.app/en/tools/lunar-10year-calendar/) |
 
 ---
 
@@ -120,3 +122,29 @@ Convert any civil date to its ISO 8601 week (`YYYY-Www`), weekday, and day-of-ye
 - **Input Caps & Refusal Policy:** Max **16 characters** per input. **4 named refusals** (`unparsable`, `badCalendar`, `badWeek`, `badWeekday`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero persistence.
 - **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 9. Pregnancy Due Date Calculator (`MOD-169`)
+> **Live:** [https://ahatools.app/en/tools/pregnancy-due-date-calculator/](https://ahatools.app/en/tools/pregnancy-due-date-calculator/) · **KR:** 출산 예정일 계산기
+
+Estimate due dates via Naegele's rule (`LMP + 280 days`) adjusted for user cycle length, track gestational weeks/days as of any date, and display an estimated ovulation day using timezone-free integer days.
+
+- **Execution Engine / Web API:** Pure integer-day Gregorian math (`lib/datetime/iso`, `lib/math/rational`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Prints plain 280-day Naegele date beside cycle-adjusted estimate (`+(cycle - 28)`) and estimated ovulation day (`+(cycle - 14)`); keeps signed days-to-estimate counter past due date; explicitly labeled as calendar arithmetic only, never medical or contraceptive advice.
+- **Input Caps & Refusal Policy:** Dates `YYYY-MM-DD` within **1900–2199**; whole-day cycle **20–45 days**; fields up to **40 chars**. **7 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `cycleNotWhole`, `cycleRange`, `badDate`, `futureLmp`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads or health tracking storage; exports as `ahatools-pregnancy-due-date-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers, DST- and timezone-independent.
+
+---
+
+## 10. Lunar Birthday 10-Year Calendar (`MOD-181`)
+> **Live:** [https://ahatools.app/en/tools/lunar-10year-calendar/](https://ahatools.app/en/tools/lunar-10year-calendar/) · **KR:** 음력 생일 10년 달력
+
+Convert any lunar month/day into ten consecutive years of solar dates from an embedded `1900–2050` KST lunisolar table, with explicit leap-month fallback labels and deterministic RFC 5545 `.ics` export.
+
+- **Execution Engine / Web API:** Self-contained `1900–2050` KST lunisolar table + deterministic RFC 5545 `.ics` writer (75-octet UTF-8 folding) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Labels real leap-month hits `leap` and ordinary-month substitutes `fallback` with total count; generates byte-identical all-day `DATE` `.ics` events (`PRODID: -//Ahatools//Lunar 10 Year Calendar//EN`) with stable UIDs; never silently clamps day 30 to day 29 in short months.
+- **Input Caps & Refusal Policy:** 4-digit start year **1900–2041** (10-year span ends by `2050`), month **1–12**, day **1–30**, field max **8 chars**. **6 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `yearRange`, `badDate`, `dayNotInMonth`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports `ahatools-lunar-10year-calendar.ics` and `.txt`.
+- **Device Compatibility:** Full offline support across desktop and mobile calendar apps.

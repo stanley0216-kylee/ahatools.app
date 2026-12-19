@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Media & WASM](../architecture/media-wasm-engines.md)
 
-# Image & Graphic Tools (`image` — 14 Tools)
+# Image & Graphic Tools (`image` — 15 Tools)
 
-All 14 image tools decode, transform, and encode strictly inside the local browser tab using `createImageBitmap`, HTML5 Canvas 2D, custom zero-dependency binary parsers (`lib/bin/exif`, `lib/bin/zip`, `lib/bin/imgfmt`), and explicit memory teardown (`URL.revokeObjectURL`, canvas `0×0` reset, `ImageBitmap.close()`). Files larger than **50 MB** (`50,000,000 bytes`) trigger a `Dropzone` user confirmation before loading.
+All 15 image tools decode, transform, and encode strictly inside the local browser tab using `createImageBitmap`, HTML5 Canvas 2D, custom zero-dependency binary parsers (`lib/bin/exif`, `lib/bin/zip`, `lib/bin/imgfmt`), and explicit memory teardown (`URL.revokeObjectURL`, canvas `0×0` reset, `ImageBitmap.close()`). Files larger than **50 MB** (`50,000,000 bytes`) trigger a `Dropzone` user confirmation before loading.
 
 ## Quick Index
 
@@ -22,6 +22,7 @@ All 14 image tools decode, transform, and encode strictly inside the local brows
 | `MOD-012` | [Favicon Generator](#12-favicon-generator-mod-012) | Canvas 2D, STORE ZIP (`lib/bin/zip`), File/Blob | 40 MP logo → 6 PNGs + ICO + manifest ZIP | [Open](https://ahatools.app/en/tools/favicon-generator/) |
 | `MOD-013` | [SVG Optimizer & PNG Rasterizer](#13-svg-optimizer--png-rasterizer-mod-013) | `DOMParser`, Canvas 2D, Clipboard, File/Blob | 5 MB SVG / 16,384 px & 40 MP PNG | [Open](https://ahatools.app/en/tools/svg-optimizer/) |
 | `MOD-014` | [Image to ASCII Art](#14-image-to-ascii-art-mod-014) | Canvas 2D luminance sampling, Clipboard, File/Blob | 40 MP source / 200 ASCII output rows | [Open](https://ahatools.app/en/tools/image-to-ascii/) |
+| `MOD-120` | [Meme Caption Maker](#15-meme-caption-maker-mod-120) | Canvas 2D, System fonts, File/Blob | 15 MB / 6,000 px in / 2,000 px PNG out | [Open](https://ahatools.app/en/tools/meme-caption-generator/) |
 
 ---
 
@@ -204,3 +205,16 @@ Convert photos into monospace ASCII or Unicode block-character art with aspect-c
 - **Input Caps & Refusal Policy:** Source images up to **40,000,000 pixels**; ASCII text capped at **200 output rows** (shrinks column width proportionally instead of distorting aspect ratio). **3 named refusals** (`unreadable`, `zeroDim`, `tooBig`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero persistence.
 - **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 15. Meme Caption Maker (`MOD-120`)
+> **Live:** [https://ahatools.app/en/tools/meme-caption-generator/](https://ahatools.app/en/tools/meme-caption-generator/) · **KR:** 밈 캡션 생성기
+
+Add classic white-on-black-stroke top and bottom captions to any image inside the browser with deterministic wrapping, system fonts only, and clean watermark-free PNG export (`ahatools-meme-caption.png`).
+
+- **Execution Engine / Web API:** HTML5 Canvas 2D + File / Blob / Clipboard APIs (system fonts only, zero external CDN fonts).
+- **Standards & Processing Rules:** Applies deterministic line wrapping so identical text breaks consistently across devices; font size scales as a percentage of output canvas height (`4%–30%`) with rounded black stroke and proportional margins; announces downscaling whenever output hits the 2,000 px ceiling.
+- **Input Caps & Refusal Policy:** Input up to **15,000,000 bytes (15 MB)** and **6,000 px** per side; output capped at **2,000 px**; captions up to **160 characters** and **4 lines**; font **4%–30%** of output height. **9 named refusals** (`empty`, `overBudget`, `badImage`, `imageTooLarge`, `tooLong`, `badFontSize`, `tooManyLines`, `blocksOverlap`, `decodeFailed`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads or watermarks.
+- **Device Compatibility:** Full support across desktop and mobile browsers; revokes ObjectURLs cleanly after export.

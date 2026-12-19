@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Focus, Timers & Wellness Utilities (`focus` — 7 Tools)
+# Focus, Timers & Wellness Utilities (`focus` — 8 Tools)
 
-All 7 focus, breathing, noise synthesis, and tally tools compute schedules cleanly from **wall-clock timestamps (`BigInt` / integer millisecond diffs)** rather than throttled `setInterval` ticks — so backgrounded, sleeping, or reloaded browser tabs catch up accurately (bounded at `86,400,000 ms` / 24 h catchup). Background audio/timers continue running across tab switches on the multi-tab deck while storing **only settings/state keys (`at.*.v1`) locally**.
+All 8 focus, breathing, noise synthesis, and tally tools compute schedules cleanly from **wall-clock timestamps (`BigInt` / integer millisecond diffs)** rather than throttled `setInterval` ticks — so backgrounded, sleeping, or reloaded browser tabs catch up accurately (bounded at `86,400,000 ms` / 24 h catchup). Background audio/timers continue running across tab switches on the multi-tab deck while storing **only settings/state keys (`at.*.v1`) locally**.
 
 ## Quick Index
 
@@ -15,6 +15,7 @@ All 7 focus, breathing, noise synthesis, and tally tools compute schedules clean
 | `MOD-071` | [White Noise Mixer](#5-white-noise-mixer-mod-071) | Pure Web Audio 3-channel noise synthesis | `at.nsm.v1` | [Open](https://ahatools.app/en/tools/white-noise-mixer/) |
 | `MOD-072` | [Eye Rest Timer](#6-eye-rest-timer-mod-072) | 20-20-20 real-deadline tracker, Web Audio | `at.ert.v1` | [Open](https://ahatools.app/en/tools/eye-rest-timer/) |
 | `MOD-073` | [Tally Counter](#7-tally-counter-mod-073) | Integer / `BigInt` multi-channel counter | `at.tally.v1` | [Open](https://ahatools.app/en/tools/tally-counter/) |
+| `MOD-216` | [Countdown Timer](#8-countdown-timer-mod-216) | Target-timestamp clock math, Web Audio | `at.cdt.v1` | [Open](https://ahatools.app/en/tools/countdown-timer/) |
 
 ---
 
@@ -106,3 +107,16 @@ Multi-channel mechanical tally board with up to 12 named channels, `+1 / -1 / Re
 - **Input Caps & Refusal Policy:** Up to **12 channels**, signed count range **`-999,999` to `999,999`**, `40` chars max per channel label. **4 named refusals** (`empty`, `tooLong`, `tooManyChannels`, `outOfRange`).
 - **Storage & Privacy Boundary:** Saves user channel names and counts locally on-device under **`at.tally.v1`**.
 - **Device Compatibility:** Full tactile tap support on mobile, tablet, and desktop.
+
+---
+
+## 8. Countdown Timer (`MOD-216`)
+> **Live:** [https://ahatools.app/en/tools/countdown-timer/](https://ahatools.app/en/tools/countdown-timer/) · **KR:** 카운트다운 타이머
+
+Drift-free countdown to any duration (up to `99:59:59`) or validated local deadline (`2000–2100`) driven by one stored target timestamp instead of throttled interval ticks.
+
+- **Execution Engine / Web API:** Wall-clock target-timestamp engine + `AudioContext` visible-only local beep + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Recomputes `target - now` every update so hidden-tab throttling never accumulates drift; displays whole-second ceiling (`999 ms` → `00:01`); clamps backward system-clock jumps to session length with explicit disclosure; skips beep while tab is hidden.
+- **Input Caps & Refusal Policy:** Duration up to **`99:59:59`** (`359,999,000 ms`), deadlines **`2000-01-01` to `2100-12-31`** (leap-year validated) & strict 24-hour `HH:MM`, max **40 chars** per field. **8 named refusals** (`empty`, `tooLong`, `notNumeric`, `notInteger`, `outOfRange`, `zeroDuration`, `badDate`, `badTime`).
+- **Storage & Privacy Boundary:** Persists mode, input numbers, and mute toggle only under **`at.cdt.v1`**; active running sessions never persist and clear on reload.
+- **Device Compatibility:** Reliable across desktop and mobile tabs; exports summary as `ahatools-countdown-timer.txt`.

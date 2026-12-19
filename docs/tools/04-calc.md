@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Calculation & Finance Utilities (`calc` — 12 Tools)
+# Calculation & Finance Utilities (`calc` — 18 Tools)
 
-All 12 calculators execute using **exact `BigInt` rational/integer arithmetic** (avoiding IEEE 754 floating-point rounding bugs like `0.1 + 0.2`) and print explicit **Half-up** rounding disclosures (`floor((2 * num + den) / (2 * den))`). Numeric inputs require plain ASCII digits (`max 40 chars`, up to `15` integer digits and `10` fractional digits, displayed up to `6` decimal places) — commas, signs, or `%` suffixes are refused explicitly instead of guessed. *(See [`dev` bank](10-dev.md) for Loan Calculator and Compound Interest Simulator.)*
+All 18 calculators execute using **exact `BigInt` rational/integer arithmetic** (avoiding IEEE 754 floating-point rounding bugs like `0.1 + 0.2`) and print explicit **Half-up** rounding disclosures (`floor((2 * num + den) / (2 * den))`). Numeric inputs require plain ASCII digits (`max 40 chars`, up to `15` integer digits and `10` fractional digits, displayed up to `6` decimal places) — commas, signs, or `%` suffixes are refused explicitly instead of guessed. *(See [`dev` bank](10-dev.md) for Loan Calculator and Compound Interest Simulator.)*
 
 ## Quick Index
 
@@ -20,6 +20,12 @@ All 12 calculators execute using **exact `BigInt` rational/integer arithmetic** 
 | `MOD-048` | [Wage Calculator](#10-wage-calculator-mod-048) | `BigInt` exact rational math, Clipboard | Wage <= 10,000,000/h, deduction 0–100% | [Open](https://ahatools.app/en/tools/wage-calculator/) |
 | `MOD-049` | [Aspect Ratio & PPI Calculator](#11-aspect-ratio--ppi-calculator-mod-049) | `BigInt` rational + GCD reduction, Clipboard | Dimensions 1–65,536 px, <= 200 in | [Open](https://ahatools.app/en/tools/aspect-ratio-ppi-calculator/) |
 | `MOD-050` | [Number Base Converter](#12-number-base-converter-mod-050) | `BigInt` arbitrary-radix math, Clipboard | Radix 2–36 (64 chars), Roman 1–3,999 | [Open](https://ahatools.app/en/tools/number-base-converter/) |
+| `MOD-160` | [Margin Markup BEP Calculator](#13-margin-markup-bep-calculator-mod-160) | `BigInt` exact rational math, Clipboard | 40 chars/num, 15 int / 10 frac digits | [Open](https://ahatools.app/en/tools/margin-markup-bep-calculator/) |
+| `MOD-163` | [VAT Calculator](#14-vat-calculator-mod-163) | `BigInt` exact rational (`lib/math/rational`) | 40 chars/num, rate 0–100%, 3 rounding modes | [Open](https://ahatools.app/en/tools/vat-calculator/) |
+| `MOD-212` | [Jeonse to Monthly Rent Converter](#15-jeonse-to-monthly-rent-converter-mod-212) | `BigInt` exact rational (`lib/math/rational`) | Whole won, rate >0–100%, bidirectional | [Open](https://ahatools.app/en/tools/jeonse-monthly-rent-converter/) |
+| `MOD-213` | [Severance Pay Calculator](#16-severance-pay-calculator-mod-213) | `BigInt` exact rational + ISO calendar | Dates 1900–2199, >=1 yr anniversary | [Open](https://ahatools.app/en/tools/severance-pay-calculator/) |
+| `MOD-214` | [Room Area & Pyeong Calculator](#17-room-area--pyeong-calculator-mod-214) | `BigInt` exact rational (`lib/math/rational`) | Up to 12 rooms (m / ft), 4 dp output | [Open](https://ahatools.app/en/tools/room-area-calculator/) |
+| `MOD-222` | [Calories Burned Calculator](#18-calories-burned-calculator-mod-222) | `BigInt` exact rational (`lib/math/rational`) | 14 METs, <=500 kg, <=1,440 min | [Open](https://ahatools.app/en/tools/calories-burned-calculator/) |
 
 ---
 
@@ -175,4 +181,82 @@ Convert integers across any radix from **2 to 36** (binary, octal, decimal, hexa
 - **Standards & Processing Rules:** Refuses fractional numbers explicitly (`notInteger`), accepts trailing-zero integers (`10.0`), and prints Roman numerals strictly within `1..3,999` (explaining out-of-range omissions).
 - **Input Caps & Refusal Policy:** Max **64 characters** per field, radix **2–36**, Roman **1–3,999**. **5 named refusals** (`tooLong`, `notNumeric`, `notInteger`, `outOfRange`, `badDigit`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero persistence.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 13. Margin Markup BEP Calculator (`MOD-160`)
+> **Live:** [https://ahatools.app/en/tools/margin-markup-bep-calculator/](https://ahatools.app/en/tools/margin-markup-bep-calculator/) · **KR:** 마진·마크업·손익분기점 계산기
+
+Compute gross margin, markup percentage, itemized platform fees, and exact/ceiling break-even units (plus target profit) in one pass.
+
+- **Execution Engine / Web API:** `BigInt` exact rational math + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Prints margin and markup side by side without conflating denominators; separates percentage/fixed platform fees; displays exact decimal break-even alongside rounded-up whole units and up to **6 decimal places**.
+- **Input Caps & Refusal Policy:** Up to **40 characters**, **15 integer digits**, and **10 fractional digits** per field. **9 named refusals** (`tooLong`, `notNumeric`, `outOfRange`, `badPrice`, `badCost`, `badRate`, `badFixed`, `badVariable`, `badContribution`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-margin-markup-bep-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 14. VAT Calculator (`MOD-163`)
+> **Live:** [https://ahatools.app/en/tools/vat-calculator/](https://ahatools.app/en/tools/vat-calculator/) · **KR:** 부가가치세 계산기
+
+Add VAT to a net figure or reverse-extract VAT from a gross total at any user-typed rate (`0–100%`) with zero hidden statutory presets.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Supports user-selected **Half-up**, **Banker's (half-even)**, and **Down** cent rounding; displays unrounded six-decimal values alongside rounded cents and flags 1-cent reconciliation notes whenever rounded components differ.
+- **Input Caps & Refusal Policy:** Up to **40 chars**, **15 integer digits**, **10 fractional digits**; rate **0–100%**. **5 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `negativeAmount`, `rateRange`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-vat-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 15. Jeonse to Monthly Rent Converter (`MOD-212`)
+> **Live:** [https://ahatools.app/en/tools/jeonse-monthly-rent-converter/](https://ahatools.app/en/tools/jeonse-monthly-rent-converter/) · **KR:** 전월세 전환율 계산기
+
+Convert bidirectionally between a Korean lump-sum jeonse deposit and monthly rent using a user-typed annual conversion rate with whole-won Half-up rounding.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Runs symmetrical forward (`(jeonse - deposit) × rate ÷ 12`) and reverse (`rent × 12 ÷ rate + deposit`) pipelines with zero stale legal presets; prints six-decimal unrounded values whenever division leaves fractional won.
+- **Input Caps & Refusal Policy:** Whole non-negative won amounts (no decimals), **40 chars** (`15` int / `10` frac digits), annual rate **`> 0` to `100%`**. **8 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `notWholeWon`, `negativeAmount`, `rateRange`, `rateZero`, `negativeDifference`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-jeonse-monthly-rent-converter.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 16. Severance Pay Calculator (`MOD-213`)
+> **Live:** [https://ahatools.app/en/tools/severance-pay-calculator/](https://ahatools.app/en/tools/severance-pay-calculator/) · **KR:** 퇴직금 계산기
+
+Estimate Korean statutory severance from the last three months of wages and calendar service dates using exact integer fractions.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + pure ISO calendar math (`lib/datetime/iso`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Applies `average daily wage × 30 × (service days ÷ 365)` over the actual three-month calendar window; enforces one-year eligibility by calendar anniversary (including Feb 29 clamping) with single final Half-up rounding and six-decimal unrounded line.
+- **Input Caps & Refusal Policy:** Dates `YYYY-MM-DD` within **1900–2199**; **40 chars** (`15` int / `10` frac digits). **7 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `badDate`, `badRange`, `underOneYear`, `wageNotPositive`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-severance-pay-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 17. Room Area & Pyeong Calculator (`MOD-214`)
+> **Live:** [https://ahatools.app/en/tools/room-area-calculator/](https://ahatools.app/en/tools/room-area-calculator/) · **KR:** 방 면적·평수 계산기
+
+Sum multiple rooms measured in metres or feet simultaneously into exact `m²`, Korean `pyeong`, and `sq ft` totals.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Mixes `m` and `ft` rows independently on one sheet using locked constants (`1 pyeong = 400/121 m²`, `1 ft = 0.3048 m`), summing fractions before rounding once to **4 decimal places** with an exact-vs-rounded precision flag.
+- **Input Caps & Refusal Policy:** Up to **12 rooms**; **40 chars** (`15` int / `10` frac digits) per input. **5 named refusals** (`tooLong`, `tooManyRooms`, `badFormat`, `outOfRange`, `notPositive`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-room-area-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 18. Calories Burned Calculator (`MOD-222`)
+> **Live:** [https://ahatools.app/en/tools/calories-burned-calculator/](https://ahatools.app/en/tools/calories-burned-calculator/) · **KR:** 칼로리 소모량 계산기
+
+Estimate energy expenditure from body weight, activity duration, and 14 published MET activities, printing exact kilocalories alongside kilojoules.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Applies `MET × 3.5 × kg ÷ 200 × minutes` on exact fractions with exact kilojoule twin (`× 4.184`) and six-decimal unrounded disclosures.
+- **Input Caps & Refusal Policy:** **14 MET activities**; weight **`> 0` to `500 kg`**; duration **`> 0` to `1,440 min`**; **40 chars** (`15` int / `10` frac digits). **6 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `badActivity`, `weightRange`, `minutesRange`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-calories-burned-calculator.txt`.
 - **Device Compatibility:** Full support across desktop and mobile browsers.

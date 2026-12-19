@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="README.md">English</a> · <strong>한국어</strong> · <a href="https://ahatools.app/ko/">아하툴즈 바로 열기 ↗</a>
+  <a href="README.md">English</a> · <strong>한국어</strong> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-hant.md">繁體中文</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a>
 </p>
 
 <p align="center">
@@ -101,7 +101,7 @@ flowchart TB
 
 ## 지원 언어 현황
 
-아하툴즈([https://ahatools.app](https://ahatools.app))는 현재 **한국어(`/ko/`)**, **English(`/en/`)**, **日本語(`/ja/`)**, **中文(`/zh/`)**, **Deutsch(`/de/`)**, **Español(`/es/`)** 6개 언어로 라이브 서비스 중이며, 프랑스어·포르투갈어·이탈리아어·번체 중국어 확장이 순차 반영될 예정입니다.
+아하툴즈([https://ahatools.app](https://ahatools.app))는 현재 **10개 언어 전체가 라이브 서비스 중**입니다: **한국어(`/ko/`)**, **English(`/en/`)**, **日本語(`/ja/`)**, **简体中文(`/zh/`)**, **繁體中文(`/zh-hant/`)**, **Deutsch(`/de/`)**, **Español(`/es/`)**, **Français(`/fr/`)**, **Português(`/pt/`)**, **Italiano(`/it/`)**.
 
 ---
 
@@ -109,4 +109,4 @@ flowchart TB
 
 [`assets/`](assets/logo.svg) 폴더에 벡터 아이콘과 배너 이미지를 함께 제공합니다:
 - 대표 로고 / 앱 아이콘: [`assets/logo.svg`](assets/logo.svg) · [`assets/logo.png`](assets/logo.png) (`512x512` RGBA)
-- 소셜 프리뷰 / 히어로 배너: [`assets/og-en.png`](assets/og-en.png) · [`assets/og-ko.png`](assets/og-ko.png) (`1280x640`)
+- 소셜 프리뷰 / 히어로 배너 (10개 언어): [`assets/og-en.png`](assets/og-en.png) · [`assets/og-ko.png`](assets/og-ko.png) · [`assets/og-ja.png`](assets/og-ja.png) · [`assets/og-zh.png`](assets/og-zh.png) · [`assets/og-zh-hant.png`](assets/og-zh-hant.png) · [`assets/og-de.png`](assets/og-de.png) · [`assets/og-es.png`](assets/og-es.png) · [`assets/og-fr.png`](assets/og-fr.png) · [`assets/og-pt.png`](assets/og-pt.png) · [`assets/og-it.png`](assets/og-it.png) (`1280x640`)

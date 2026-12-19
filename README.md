@@ -1,5 +1,5 @@
 <p align="center">
-  <strong>English</strong> · <a href="README.ko.md">한국어</a> · <a href="https://ahatools.app/en/">Launch AhaTools Live ↗</a>
+  <strong>English</strong> · <a href="README.ko.md">한국어</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-hant.md">繁體中文</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a>
 </p>
 
 <p align="center">
@@ -99,7 +99,7 @@ Anyone can verify that AhaTools processes everything locally without uploading f
 
 ## Multilingual Availability
 
-AhaTools is live at **[https://ahatools.app](https://ahatools.app)** with full tool localization, technical manuals, and FAQ schemas across **English (`/en/`)**, **한국어 (`/ko/`)**, **日本語 (`/ja/`)**, **中文 (`/zh/`)**, **Deutsch (`/de/`)**, and **Español (`/es/`)** *(with French, Portuguese, Italian, and Traditional Chinese expansions staged for release)*.
+AhaTools is live at **[https://ahatools.app](https://ahatools.app)** with full tool localization, technical manuals, and FAQ schemas across **10 languages**: **English (`/en/`)**, **한국어 (`/ko/`)**, **日本語 (`/ja/`)**, **简体中文 (`/zh/`)**, **繁體中文 (`/zh-hant/`)**, **Deutsch (`/de/`)**, **Español (`/es/`)**, **Français (`/fr/`)**, **Português (`/pt/`)**, and **Italiano (`/it/`)**.
 
 ---
 
@@ -107,4 +107,4 @@ AhaTools is live at **[https://ahatools.app](https://ahatools.app)** with full t
 
 Vector & high-resolution assets included in [`assets/`](assets/logo.svg):
 - Emblem / App Icon: [`assets/logo.svg`](assets/logo.svg) · [`assets/logo.png`](assets/logo.png) (`512x512` RGBA)
-- Social & Hero Banners: [`assets/og-en.png`](assets/og-en.png) · [`assets/og-ko.png`](assets/og-ko.png) (`1280x640`)
+- Social & Hero Banners (10 Languages): [`assets/og-en.png`](assets/og-en.png) · [`assets/og-ko.png`](assets/og-ko.png) · [`assets/og-ja.png`](assets/og-ja.png) · [`assets/og-zh.png`](assets/og-zh.png) · [`assets/og-zh-hant.png`](assets/og-zh-hant.png) · [`assets/og-de.png`](assets/og-de.png) · [`assets/og-es.png`](assets/og-es.png) · [`assets/og-fr.png`](assets/og-fr.png) · [`assets/og-pt.png`](assets/og-pt.png) · [`assets/og-it.png`](assets/og-it.png) (`1280x640`)

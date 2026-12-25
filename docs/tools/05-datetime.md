@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Date, Time & Calendar Tools (`datetime` — 10 Tools)
+# Date, Time & Calendar Tools (`datetime` — 11 Tools)
 
-All 10 calendar, business-day, lunar, world-time, epoch, and duration tools compute strictly in pure integer calendar/epoch arithmetic (`lib/datetime/*`), isolating clock lookups cleanly from computation so every result stays deterministic and verifiable.
+All 11 calendar, business-day, lunar, world-time, epoch, and duration tools compute strictly in pure integer calendar/epoch arithmetic (`lib/datetime/*`), isolating clock lookups cleanly from computation so every result stays deterministic and verifiable.
 
 ## Quick Index
 
@@ -18,6 +18,7 @@ All 10 calendar, business-day, lunar, world-time, epoch, and duration tools comp
 | `MOD-058` | [ISO Week Number Calculator](#8-iso-week-number-calculator-mod-058) | ISO 8601 week math (`lib/datetime/iso`) | 52/53-week rules, Mon–Sun ranges | [Open](https://ahatools.app/en/tools/week-number-calculator/) |
 | `MOD-169` | [Pregnancy Due Date Calculator](#9-pregnancy-due-date-calculator-mod-169) | Integer-day Naegele math (`lib/datetime/iso`) | `1900–2199`, cycle `20–45` days | [Open](https://ahatools.app/en/tools/pregnancy-due-date-calculator/) |
 | `MOD-181` | [Lunar Birthday 10-Year Calendar](#10-lunar-birthday-10-year-calendar-mod-181) | KST lunisolar table (`1900–2050`), RFC 5545 `.ics` | Start year `1900–2041` (10-yr span) | [Open](https://ahatools.app/en/tools/lunar-10year-calendar/) |
+| `MOD-204` | [Time Card Calculator](#11-time-card-calculator-mod-204) | Integer-minute & cent overtime ledger | Up to 31 rows, 24h `H:MM`, `1.0–5.0×` OT | [Open](https://ahatools.app/en/tools/time-card-calculator/) |
 
 ---
 
@@ -148,3 +149,16 @@ Convert any lunar month/day into ten consecutive years of solar dates from an em
 - **Input Caps & Refusal Policy:** 4-digit start year **1900–2041** (10-year span ends by `2050`), month **1–12**, day **1–30**, field max **8 chars**. **6 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `yearRange`, `badDate`, `dayNotInMonth`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports `ahatools-lunar-10year-calendar.ics` and `.txt`.
 - **Device Compatibility:** Full offline support across desktop and mobile calendar apps.
+
+---
+
+## 11. Time Card Calculator (`MOD-204`)
+> **Live:** [https://ahatools.app/en/tools/time-card-calculator/](https://ahatools.app/en/tools/time-card-calculator/) · **KR:** 출퇴근 시간표 계산기
+
+Convert up to 31 clock-in/clock-out shift pairs into paid minutes and total pay, splitting daily and weekly overtime with typed thresholds and multiplier using pure integer minutes and cents.
+
+- **Execution Engine / Web API:** Pure integer minute & cent arithmetic (`UNITS_PER_CENT = 6,000`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Compares each shift row independently against the typed daily overtime threshold first, then pools remaining regular minutes against the weekly threshold; concludes with one disclosed Half-up rounding step so every penny is auditable without binary float drift.
+- **Input Caps & Refusal Policy:** Up to **31 rows**, 24-hour `H:MM` clock pairs, whole-minute breaks **`0–1,440`** (strictly shorter than shift span), hourly rate **`> 0` to `10,000.00`** (`1,000,000` cents), OT multiplier **`1.00×–5.00×`** (`100–500`), daily threshold up to **`1,440 min`**, weekly threshold up to **`10,080 min`**, max **40 chars** per field. **12 named refusals** (`empty`, `tooLong`, `noRows`, `tooManyRows`, `badRate`, `badThreshold`, `badMultiplier`, `missingPair`, `badTime`, `negativeSpan`, `badBreak`, `overBreak`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-time-card-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.

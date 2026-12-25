@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Color, CSS & Art Tools (`color` — 8 Tools)
+# Color, CSS & Art Tools (`color` — 9 Tools)
 
-All 8 color, WCAG accessibility, CSS effect, and printable art-grid tools compute strictly inside the browser using integer device **sRGB** arithmetic (`lib/color/parse`, `lib/color/hsl`, `lib/color/kmeans`) — supporting HEX (`#RGB` to `#RRGGBBAA`), uniform-unit `rgb()`, `hsl()`, and `cmyk()`, with **zero server calls** and strict pixel/primitive limits.
+All 9 color, WCAG accessibility, CSS unit/effect, and printable art-grid tools compute strictly inside the browser using integer device **sRGB** arithmetic (`lib/color/parse`, `lib/color/hsl`, `lib/color/kmeans`) or exact **`BigInt` rational math** (`lib/math/rational`) — with **zero server calls** and strict pixel/primitive limits.
 
 ## Quick Index
 
@@ -16,6 +16,7 @@ All 8 color, WCAG accessibility, CSS effect, and printable art-grid tools comput
 | `MOD-088` | [CSS Shadow Generator](#6-css-shadow-generator-mod-088) | Multi-layer `box-shadow` + glassmorphism builder, Clipboard | `at.csg.v1` | [Open](https://ahatools.app/en/tools/css-shadow-generator/) |
 | `MOD-089` | [Drawing Grid Generator](#7-drawing-grid-generator-mod-089) | Pure mm geometry → Canvas PNG / PDF (`lib/pdf/save`), Clipboard | `at.dgg.v1` | [Open](https://ahatools.app/en/tools/drawing-grid-generator/) |
 | `MOD-090` | [Reference Art Grid Overlay & Value Posterizer](#8-reference-art-grid-overlay--value-posterizer-mod-090) | Canvas 2D grid + 2–8 step luminance posterizer | `at.ago.v1` | [Open](https://ahatools.app/en/tools/art-grid-overlay/) |
+| `MOD-157` | [PX to REM Converter](#9-px-to-rem-converter-mod-157) | `BigInt` exact rational (`lib/math/rational`) + Tailwind v3.4 table | *(none)* | [Open](https://ahatools.app/en/tools/px-rem-tailwind-converter/) |
 
 ---
 
@@ -119,4 +120,17 @@ Overlay proportional drawing grids (`1–64` divisions + diagonals) onto referen
 - **Standards & Processing Rules:** Computes grid cells, stroke weights (`1–8 px`), diagonals (`<= 2,048` segments), and tonal value quantization locally in browser memory.
 - **Input Caps & Refusal Policy:** Max **16,777,216 pixels**, max edge **8,192 px**, 50 MB `Dropzone` soft cap, opaque line colors only (`alphaNotAllowed`). **19 named refusals**.
 - **Storage & Privacy Boundary:** Saves overlay settings locally under **`at.ago.v1`** (`<= 8,192` bytes); uploaded photos never persist.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 9. PX to REM Converter (`MOD-157`)
+> **Live:** [https://ahatools.app/en/tools/px-rem-tailwind-converter/](https://ahatools.app/en/tools/px-rem-tailwind-converter/) · **KR:** PX ↔ REM 변환기
+
+Convert any CSS length across `px`, `rem`, `em`, and `pt` using exact `BigInt` rational arithmetic on user-chosen root and `em` bases, paired with exact **Tailwind CSS v3.4** default spacing lookup.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + pinned Tailwind `v3.4` spacing table + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Applies `rem = px / root`, `em = px / emBase`, and CSS reference inch **`96 px = 72 pt`** (`1 pt = 4/3 px` exact); prints up to 6 decimals with an explicit exactness flag; matches Tailwind v3.4 spacing keys by **exact integer eighths of a `rem`** (never fuzzy rounding).
+- **Input Caps & Refusal Policy:** Values **`0–10,000`**, root and `em` bases **`1–500 px`**, max **40 chars** per field (`15` int / `10` frac digits). **9 named refusals** (`empty`, `tooLong`, `badUnit`, `notNumeric`, `tooPrecise`, `negative`, `valueTooLarge`, `badRoot`, `badEmBase`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-px-rem-tailwind-converter.txt`.
 - **Device Compatibility:** Full support across desktop and mobile browsers.

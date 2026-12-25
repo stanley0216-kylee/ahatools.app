@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Calculation & Finance Utilities (`calc` — 18 Tools)
+# Calculation & Finance Utilities (`calc` — 20 Tools)
 
-All 18 calculators execute using **exact `BigInt` rational/integer arithmetic** (avoiding IEEE 754 floating-point rounding bugs like `0.1 + 0.2`) and print explicit **Half-up** rounding disclosures (`floor((2 * num + den) / (2 * den))`). Numeric inputs require plain ASCII digits (`max 40 chars`, up to `15` integer digits and `10` fractional digits, displayed up to `6` decimal places) — commas, signs, or `%` suffixes are refused explicitly instead of guessed. *(See [`dev` bank](10-dev.md) for Loan Calculator and Compound Interest Simulator.)*
+All 20 calculators execute using **exact `BigInt` rational/integer arithmetic** (avoiding IEEE 754 floating-point rounding bugs like `0.1 + 0.2`) and print explicit **Half-up** rounding disclosures (`floor((2 * num + den) / (2 * den))`). Numeric inputs require plain ASCII digits (`max 40 chars`, up to `15` integer digits and `10` fractional digits, displayed up to `6` decimal places) — commas, signs, or `%` suffixes are refused explicitly instead of guessed. *(See [`dev` bank](10-dev.md) for Loan Calculator and Compound Interest Simulator.)*
 
 ## Quick Index
 
@@ -26,6 +26,8 @@ All 18 calculators execute using **exact `BigInt` rational/integer arithmetic** 
 | `MOD-213` | [Severance Pay Calculator](#16-severance-pay-calculator-mod-213) | `BigInt` exact rational + ISO calendar | Dates 1900–2199, >=1 yr anniversary | [Open](https://ahatools.app/en/tools/severance-pay-calculator/) |
 | `MOD-214` | [Room Area & Pyeong Calculator](#17-room-area--pyeong-calculator-mod-214) | `BigInt` exact rational (`lib/math/rational`) | Up to 12 rooms (m / ft), 4 dp output | [Open](https://ahatools.app/en/tools/room-area-calculator/) |
 | `MOD-222` | [Calories Burned Calculator](#18-calories-burned-calculator-mod-222) | `BigInt` exact rational (`lib/math/rational`) | 14 METs, <=500 kg, <=1,440 min | [Open](https://ahatools.app/en/tools/calories-burned-calculator/) |
+| `MOD-170` | [Pet Age & Food Calculator](#19-pet-age--food-calculator-mod-170) | Piecewise age table + Kleiber `70 × W^0.75` DER | Age `0–30 yr`, `0.1–150 kg`, 40 chars | [Open](https://ahatools.app/en/tools/pet-age-food-calculator/) |
+| `MOD-168` | [1RM, Pace & Heart Rate](#20-1rm-pace--heart-rate-mod-168) | Epley/Brzycki 1RM + integer pace + Karvonen HR | `<=500 kg`, `1–12 reps`, `<=200 km` | [Open](https://ahatools.app/en/tools/fitness-1rm-pace-hr-calculator/) |
 
 ---
 
@@ -259,4 +261,30 @@ Estimate energy expenditure from body weight, activity duration, and 14 publishe
 - **Standards & Processing Rules:** Applies `MET × 3.5 × kg ÷ 200 × minutes` on exact fractions with exact kilojoule twin (`× 4.184`) and six-decimal unrounded disclosures.
 - **Input Caps & Refusal Policy:** **14 MET activities**; weight **`> 0` to `500 kg`**; duration **`> 0` to `1,440 min`**; **40 chars** (`15` int / `10` frac digits). **6 named refusals** (`tooLong`, `badFormat`, `outOfRange`, `badActivity`, `weightRange`, `minutesRange`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-calories-burned-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 19. Pet Age & Food Calculator (`MOD-170`)
+> **Live:** [https://ahatools.app/en/tools/pet-age-food-calculator/](https://ahatools.app/en/tools/pet-age-food-calculator/) · **KR:** 반려동물 나이·사료량 계산기
+
+Estimate dog or cat human-year age from a printed piecewise table alongside resting energy (`RER = 70 × W^0.75`), daily energy (`DER`) factor table, and daily food weight in grams.
+
+- **Execution Engine / Web API:** Pure `BigInt` integer weight conversion (`45,359,237 / 100,000,000` lb→kg) + double-precision Kleiber power + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Replaces the naive `× 7` heuristic with a printed piecewise species/size table (`SENIOR_DOG_H = 7`, `SENIOR_CAT_H = 10`), computes `RER = 70 × W^0.75` (`W` in kg), and multiplies by the selected life-stage/neutered/goal DER factor to calculate daily food grams.
+- **Input Caps & Refusal Policy:** Age **`0–30 years`** (2 decimals), weight **`0.1–150 kg`** (or exact lb conversion), max **40 chars** per field. **11 named refusals** (`empty`, `tooLong`, `badSpecies`, `badUnit`, `badNeutered`, `badGoal`, `badFood`, `notNumeric`, `badAge`, `badWeight`, `lossTooYoung`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-pet-age-food-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 20. 1RM, Pace & Heart Rate (`MOD-168`)
+> **Live:** [https://ahatools.app/en/tools/fitness-1rm-pace-hr-calculator/](https://ahatools.app/en/tools/fitness-1rm-pace-hr-calculator/) · **KR:** 1RM·페이스·심박수 계산기
+
+Compute Epley and Brzycki one-rep max estimates, exact running pace from integer clock arithmetic, and five Karvonen heart-rate reserve zones on one sheet.
+
+- **Execution Engine / Web API:** Pure integer clock division & arithmetic + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Prints both Epley and Brzycki sub-maximal 1RM formulas explicitly; calculates pace from exact integer time seconds divided by fixed distances (`5k`, `10k`, `half = 21.0975 km`, or custom) without floating-point drift; computes five Karvonen training zones from heart-rate reserve (`HR_max - HR_rest`).
+- **Input Caps & Refusal Policy:** Lift **`> 0` to `500 kg`**, reps **`1–12`**, custom distance up to **`200 km`** (4 decimals), total time up to **`86,400 s` (24 h)**, pace up to **`3,600 s/km`**, `HR_max` **`100–250`**, `HR_rest` **`30–120`**, max **40 chars** per field. **9 named refusals** (`empty`, `tooLong`, `badDistance`, `notNumeric`, `outOfRange`, `repsOutOfRange`, `badTime`, `paceOverCap`, `badHr`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-fitness-1rm-pace-hr-calculator.txt`.
 - **Device Compatibility:** Full support across desktop and mobile browsers.

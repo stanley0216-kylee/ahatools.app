@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>지속 확장형 (137종+ 등재)</code> · <code>10개 카테고리</code> · <code>PC · 태블릿 · 모바일 지원</code> · <code>초기 로드 후 오프라인 동작</code>
+  <code>지속 확장형 (147종+ 등재)</code> · <code>10개 카테고리</code> · <code>PC · 태블릿 · 모바일 지원</code> · <code>초기 로드 후 오프라인 동작</code>
 </p>
 
 ---
@@ -70,22 +70,22 @@ flowchart TB
 
 ---
 
-## 기술 명세 카탈로그 (10개 분야 · 현재 137종 등재)
+## 기술 명세 카탈로그 (10개 분야 · 현재 147종 등재)
 
-*(각 분야별 상세 기술 문서 `docs/tools/*.md`에는 현재 등재된 137종 도구의 엔진, 표준/공식, 입력 상한, 거부 사양, 저장 키가 정리되어 있습니다.)*
+*(각 분야별 상세 기술 문서 `docs/tools/*.md`에는 현재 등재된 147종 도구의 엔진, 표준/공식, 입력 상한, 거부 사양, 저장 키가 정리되어 있습니다.)*
 
 | 분야 (Bank) | 도구 수 | 주요 실행 엔진 / 브라우저 API | 상세 기술 명세 | 라이브 이동 |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 · 이미지 & 그래픽** | **15종** | Canvas 2D, `createImageBitmap`, 자체 EXIF & STORE ZIP 파서 | [01-image.md](docs/tools/01-image.md) | [열기 ↗](https://ahatools.app/ko/image/) |
+| **01 · 이미지 & 그래픽** | **17종** | Canvas 2D, `createImageBitmap`, 자체 EXIF & STORE ZIP 파서 | [01-image.md](docs/tools/01-image.md) | [열기 ↗](https://ahatools.app/ko/image/) |
 | **02 · PDF & 문서** | **15종** | `pdf-lib`, `@cantoo/pdf-lib`, `pdfjs-dist` (WASM/Worker), 제한 큐 | [02-pdf.md](docs/tools/02-pdf.md) | [열기 ↗](https://ahatools.app/ko/pdf/) |
 | **03 · 텍스트 & 글쓰기** | **17종** | 유니코드 UTF-8/코드포인트 엔진, IME·로마자 변환, Web Speech | [03-text.md](docs/tools/03-text.md) | [열기 ↗](https://ahatools.app/ko/text/) |
-| **04 · 일상/금융 계산기** | **18종** | `BigInt` 정밀 유리수 연산, 유클리드 GCD, Half-up·은행가 반올림 | [04-calc.md](docs/tools/04-calc.md) | [열기 ↗](https://ahatools.app/ko/calc/) |
-| **05 · 날짜 & 시간** | **10종** | 민사력/ISO 8601 정수 연산, KASI 음력 테이블(`1900–2050`), `.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [열기 ↗](https://ahatools.app/ko/datetime/) |
-| **06 · 단위 변환기** | **10종** | `BigInt` 정밀·분수 인치(SI·IEC 2진 용량·평·근/돈·반지 호수) | [06-unit.md](docs/tools/06-unit.md) | [열기 ↗](https://ahatools.app/ko/unit/) |
-| **07 · 집중 & 웰니스** | **8종** | 목표 타임스탬프·벽시계 동기화, Web Audio 합성, Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [열기 ↗](https://ahatools.app/ko/focus/) |
+| **04 · 일상/금융 계산기** | **20종** | `BigInt` 정밀 유리수 연산, 유클리드 GCD, Half-up·은행가 반올림 | [04-calc.md](docs/tools/04-calc.md) | [열기 ↗](https://ahatools.app/ko/calc/) |
+| **05 · 날짜 & 시간** | **11종** | 민사력/ISO 8601 정수 연산, KASI 음력 테이블(`1900–2050`), `.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [열기 ↗](https://ahatools.app/ko/datetime/) |
+| **06 · 단위 변환기** | **11종** | `BigInt` 정밀·분수 인치(SI·IEC 2진 용량·평·근/돈·반지 호수) | [06-unit.md](docs/tools/06-unit.md) | [열기 ↗](https://ahatools.app/ko/unit/) |
+| **07 · 집중 & 웰니스** | **10종** | 목표 타임스탬프·벽시계 동기화, Web Audio 합성, Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [열기 ↗](https://ahatools.app/ko/focus/) |
 | **08 · 하드웨어/오디오 진단** | **13종** | Web Audio(`0.8` 리미터), `MediaRecorder`, YIN 튜너, `pointerdown` CPS | [08-diagnostics.md](docs/tools/08-diagnostics.md) | [열기 ↗](https://ahatools.app/ko/diagnostics/) |
-| **09 · 컬러 · CSS · 아트** | **8종** | 정수 sRGB, WCAG 2.1 명도 대비, 시드 기반 K-means, mm 단위 격자 | [09-color.md](docs/tools/09-color.md) | [열기 ↗](https://ahatools.app/ko/color/) |
-| **10 · QR · 보안 · 개발 · 시뮬** | **23종** | `BarcodeDetector`+`zxing-wasm`, Web Crypto AES-GCM/HMAC, RFC/Cron 파서 | [10-dev.md](docs/tools/10-dev.md) | [열기 ↗](https://ahatools.app/ko/dev/) |
+| **09 · 컬러 · CSS · 아트** | **9종** | 정수 sRGB, WCAG 2.1 명도 대비, 시드 기반 K-means, mm 단위 격자 | [09-color.md](docs/tools/09-color.md) | [열기 ↗](https://ahatools.app/ko/color/) |
+| **10 · QR · 보안 · 개발 · 시뮬** | **24종** | `BarcodeDetector`+`zxing-wasm`, Web Crypto AES-GCM/HMAC, RFC/Cron 파서 | [10-dev.md](docs/tools/10-dev.md) | [열기 ↗](https://ahatools.app/ko/dev/) |
 
 ---
 

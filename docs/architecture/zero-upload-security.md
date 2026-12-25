@@ -25,7 +25,7 @@ flowchart LR
   UI -.->|"Settings & tab list only\n(ZERO user files or text)"| STORE
 ```
 
-### Hard Invariants Enforced Across All 137 Tools
+### Hard Invariants Enforced Across All 147 Tools
 - **Zero backend endpoints:** There is no API server receiving user files, typed text, or calculation payloads. `run()` functions are pure TypeScript computations executed locally inside the browser tab.
 - **No third-party asset CDNs or external fonts:** Requests to Google Fonts, or third-party script CDNs are banned by policy. The UI renders exclusively with OS-native system sans/monospace font stacks and self-hosted SVG/PNG assets.
 - **Self-hosted heavy decoders:** Tools requiring WebAssembly (`zxing-wasm` for QR/barcode decoding, `pdfjs-dist` for PDF page rendering) load binaries strictly from same-origin paths only when their specific cartridge mounts — never on the home screen and never from external jsDelivr/unpkg CDNs.

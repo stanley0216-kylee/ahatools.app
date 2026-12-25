@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>Expanding Suite (137+ Tools Documented)</code> · <code>10 Categories</code> · <code>PC · Tablet · Mobile Ready</code> · <code>Offline-Capable After Load</code>
+  <code>Expanding Suite (147+ Tools Documented)</code> · <code>10 Categories</code> · <code>PC · Tablet · Mobile Ready</code> · <code>Offline-Capable After Load</code>
 </p>
 
 ---
@@ -70,20 +70,20 @@ Anyone can verify that AhaTools processes everything locally without uploading f
 
 ---
 
-## Technical Catalog (10 Banks · Currently 137 Documented Tools)
+## Technical Catalog (10 Banks · Currently 147 Documented Tools)
 
 | Bank | Tools | Primary Engines / Browser APIs | Specification Doc | Live Category |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 · Image & Graphic** | **15** | Canvas 2D, `createImageBitmap`, custom `EXIF` & `STORE ZIP` parsers | [docs/tools/01-image.md](docs/tools/01-image.md) | [Explore ↗](https://ahatools.app/en/image/) |
+| **01 · Image & Graphic** | **17** | Canvas 2D, `createImageBitmap`, custom `EXIF` & `STORE ZIP` parsers | [docs/tools/01-image.md](docs/tools/01-image.md) | [Explore ↗](https://ahatools.app/en/image/) |
 | **02 · PDF & Document** | **15** | `pdf-lib`, `@cantoo/pdf-lib`, `pdfjs-dist` (WASM/Worker), Bounded Queue | [docs/tools/02-pdf.md](docs/tools/02-pdf.md) | [Explore ↗](https://ahatools.app/en/pdf/) |
 | **03 · Text & Writing** | **17** | Unicode UTF-8/code-point engines, RegExp, IME & Romanization, Web Speech | [docs/tools/03-text.md](docs/tools/03-text.md) | [Explore ↗](https://ahatools.app/en/text/) |
-| **04 · Calculation & Finance** | **18** | `BigInt` exact rational arithmetic, Euclidean GCD, Half-up / Banker's rounding | [docs/tools/04-calc.md](docs/tools/04-calc.md) | [Explore ↗](https://ahatools.app/en/calc/) |
-| **05 · Date & Time** | **10** | Pure civil/ISO 8601 math, KASI lunar table (`1900–2050`), RFC 5545 `.ics` | [docs/tools/05-datetime.md](docs/tools/05-datetime.md) | [Explore ↗](https://ahatools.app/en/datetime/) |
-| **06 · Unit Converters** | **10** | `BigInt` exact unit & inch fractions (SI, IEC, Korean `pyeong`/`geun`/`don`) | [docs/tools/06-unit.md](docs/tools/06-unit.md) | [Explore ↗](https://ahatools.app/en/unit/) |
-| **07 · Focus & Wellness** | **8** | Target-timestamp & wall-clock schedulers, Web Audio synthesis, Screen Wake Lock | [docs/tools/07-focus.md](docs/tools/07-focus.md) | [Explore ↗](https://ahatools.app/en/focus/) |
+| **04 · Calculation & Finance** | **20** | `BigInt` exact rational arithmetic, Euclidean GCD, Half-up / Banker's rounding | [docs/tools/04-calc.md](docs/tools/04-calc.md) | [Explore ↗](https://ahatools.app/en/calc/) |
+| **05 · Date & Time** | **11** | Pure civil/ISO 8601 math, KASI lunar table (`1900–2050`), RFC 5545 `.ics` | [docs/tools/05-datetime.md](docs/tools/05-datetime.md) | [Explore ↗](https://ahatools.app/en/datetime/) |
+| **06 · Unit Converters** | **11** | `BigInt` exact unit & inch fractions (SI, IEC, Korean `pyeong`/`geun`/`don`) | [docs/tools/06-unit.md](docs/tools/06-unit.md) | [Explore ↗](https://ahatools.app/en/unit/) |
+| **07 · Focus & Wellness** | **10** | Target-timestamp & wall-clock schedulers, Web Audio synthesis, Screen Wake Lock | [docs/tools/07-focus.md](docs/tools/07-focus.md) | [Explore ↗](https://ahatools.app/en/focus/) |
 | **08 · Hardware Diagnostics** | **13** | Web Audio (`<= 0.8` limiter), `MediaRecorder`, YIN tuner, `PointerEvent` CPS | [docs/tools/08-diagnostics.md](docs/tools/08-diagnostics.md) | [Explore ↗](https://ahatools.app/en/diagnostics/) |
-| **09 · Color, CSS & Art** | **8** | Integer device sRGB, WCAG 2.1 contrast, seeded K-means, Canvas/mm grids | [docs/tools/09-color.md](docs/tools/09-color.md) | [Explore ↗](https://ahatools.app/en/color/) |
-| **10 · QR, Sec, Dev & Sim** | **23** | `BarcodeDetector` + `zxing-wasm`, Web Crypto AES-GCM/HMAC, RFC/Cron parsers | [docs/tools/10-dev.md](docs/tools/10-dev.md) | [Explore ↗](https://ahatools.app/en/dev/) |
+| **09 · Color, CSS & Art** | **9** | Integer device sRGB, WCAG 2.1 contrast, seeded K-means, Canvas/mm grids | [docs/tools/09-color.md](docs/tools/09-color.md) | [Explore ↗](https://ahatools.app/en/color/) |
+| **10 · QR, Sec, Dev & Sim** | **24** | `BarcodeDetector` + `zxing-wasm`, Web Crypto AES-GCM/HMAC, RFC/Cron parsers | [docs/tools/10-dev.md](docs/tools/10-dev.md) | [Explore ↗](https://ahatools.app/en/dev/) |
 
 ---
 

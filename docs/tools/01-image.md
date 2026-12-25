@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Media & WASM](../architecture/media-wasm-engines.md)
 
-# Image & Graphic Tools (`image` — 15 Tools)
+# Image & Graphic Tools (`image` — 17 Tools)
 
-All 15 image tools decode, transform, and encode strictly inside the local browser tab using `createImageBitmap`, HTML5 Canvas 2D, custom zero-dependency binary parsers (`lib/bin/exif`, `lib/bin/zip`, `lib/bin/imgfmt`), and explicit memory teardown (`URL.revokeObjectURL`, canvas `0×0` reset, `ImageBitmap.close()`). Files larger than **50 MB** (`50,000,000 bytes`) trigger a `Dropzone` user confirmation before loading.
+All 17 image tools decode, transform, and encode strictly inside the local browser tab using `createImageBitmap`, HTML5 Canvas 2D, custom zero-dependency binary parsers (`lib/bin/exif`, `lib/bin/zip`, `lib/bin/imgfmt`), and explicit memory teardown (`URL.revokeObjectURL`, canvas `0×0` reset, `ImageBitmap.close()`). Files larger than **50 MB** (`50,000,000 bytes`) trigger a `Dropzone` user confirmation before loading.
 
 ## Quick Index
 
@@ -23,6 +23,8 @@ All 15 image tools decode, transform, and encode strictly inside the local brows
 | `MOD-013` | [SVG Optimizer & PNG Rasterizer](#13-svg-optimizer--png-rasterizer-mod-013) | `DOMParser`, Canvas 2D, Clipboard, File/Blob | 5 MB SVG / 16,384 px & 40 MP PNG | [Open](https://ahatools.app/en/tools/svg-optimizer/) |
 | `MOD-014` | [Image to ASCII Art](#14-image-to-ascii-art-mod-014) | Canvas 2D luminance sampling, Clipboard, File/Blob | 40 MP source / 200 ASCII output rows | [Open](https://ahatools.app/en/tools/image-to-ascii/) |
 | `MOD-120` | [Meme Caption Maker](#15-meme-caption-maker-mod-120) | Canvas 2D, System fonts, File/Blob | 15 MB / 6,000 px in / 2,000 px PNG out | [Open](https://ahatools.app/en/tools/meme-caption-generator/) |
+| `MOD-117` | [Screenshot Mockup Generator](#16-screenshot-mockup-generator-mod-117) | Canvas 2D, `createImageBitmap`, File/Blob | 15 MB in, 4 frames, 1x/2x/3x PNG/WebP | [Open](https://ahatools.app/en/tools/screenshot-mockup-generator/) |
+| `MOD-118` | [Code to Image Generator](#17-code-to-image-generator-mod-118) | Canvas 2D, inline tokenizer, System mono | 65,536 B, 80 cols × 200 rows, 1,080 px PNG | [Open](https://ahatools.app/en/tools/code-to-image-generator/) |
 
 ---
 
@@ -218,3 +220,29 @@ Add classic white-on-black-stroke top and bottom captions to any image inside th
 - **Input Caps & Refusal Policy:** Input up to **15,000,000 bytes (15 MB)** and **6,000 px** per side; output capped at **2,000 px**; captions up to **160 characters** and **4 lines**; font **4%–30%** of output height. **9 named refusals** (`empty`, `overBudget`, `badImage`, `imageTooLarge`, `tooLong`, `badFontSize`, `tooManyLines`, `blocksOverlap`, `decodeFailed`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads or watermarks.
 - **Device Compatibility:** Full support across desktop and mobile browsers; revokes ObjectURLs cleanly after export.
+
+---
+
+## 16. Screenshot Mockup Generator (`MOD-117`)
+> **Live:** [https://ahatools.app/en/tools/screenshot-mockup-generator/](https://ahatools.app/en/tools/screenshot-mockup-generator/) · **KR:** 스크린샷 목업 생성기
+
+Composite any screenshot into a browser or phone device frame at exact `1×`, `2×`, or `3×` canvas pixels, with `contain` or `cover` fitting and PNG/WebP export inside the local browser tab.
+
+- **Execution Engine / Web API:** HTML5 Canvas 2D + `createImageBitmap` + `toBlob` + `URL.createObjectURL` / `revokeObjectURL` + Clipboard API (`savePathFor` download ladder).
+- **Standards & Processing Rules:** Renders four printed frames — browser (`1280 × 800`, 72 px chrome strip, 12 px corners), compact browser (`1024 × 640`), modern phone (`390 × 844`, 12 px bezel, 44 px corners), and classic phone (`375 × 667`) — multiplying frame dimensions by exact integer DPR (`1×`, `2×`, `3×`); decodes a bundled inline SVG sample (`1440 × 900`) on load with zero external template requests.
+- **Input Caps & Refusal Policy:** Input images up to **15,000,000 bytes (15 MB)**, DPR `{1, 2, 3}`, formats `png` / `webp`, fit modes `contain` / `cover`. **8 named refusals** (`noFile`, `overFileCap`, `badImage`, `badFrame`, `badFit`, `badDpr`, `badFormat`, `decodeFailed`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads or external assets.
+- **Device Compatibility:** Full support across desktop and mobile browsers; revokes ObjectURLs cleanly after export.
+
+---
+
+## 17. Code to Image Generator (`MOD-118`)
+> **Live:** [https://ahatools.app/en/tools/code-to-image-generator/](https://ahatools.app/en/tools/code-to-image-generator/) · **KR:** 코드 이미지 생성기
+
+Turn code snippets into clean `1,080 px`-wide shareable PNG cards rendered on HTML5 Canvas using an in-file tokenizer and system monospace fonts only.
+
+- **Execution Engine / Web API:** Pure in-file tokenizer (`javascript`, `python`, `json`, `sql`) + HTML5 Canvas 2D (`toBlob`) + Clipboard / `savePathFor` download ladder.
+- **Standards & Processing Rules:** Expands tabs deterministically to **2-column stops** before measurement, hard-wraps lines at **80 code points**, colors keywords/strings/comments/numbers/identifiers/punctuation in `midnight` or `paper` themes, and renders with the OS monospace stack (`ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace`) — zero external highlighter libraries or CDN fonts.
+- **Input Caps & Refusal Policy:** Up to **65,536 bytes** of code, **40 chars** title, **80 columns**, **200 wrapped rows**, `1,080 px` output width (`48 px` padding, `64 px` header, `34 px` line height, `18 px` font). **9 named refusals** (`empty`, `tooLong`, `titleTooLong`, `tooManyLines`, `badLanguage`, `badTheme`, `badChar`, `unterminatedString`, `unterminatedComment`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads.
+- **Device Compatibility:** Full support across desktop and mobile browsers; revokes ObjectURLs cleanly after PNG export.

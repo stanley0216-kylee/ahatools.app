@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>持續擴充套件 (已收錄 137+ 工具)</code> · <code>10 大分類</code> · <code>PC · 平板 · 手機支援</code> · <code>載入後可離線使用</code> · <a href="https://ahatools.app/zh-hant/">開啟 AhaTools ↗</a>
+  <code>持續擴充套件 (已收錄 147+ 工具)</code> · <code>10 大分類</code> · <code>PC · 平板 · 手機支援</code> · <code>載入後可離線使用</code> · <a href="https://ahatools.app/zh-hant/">開啟 AhaTools ↗</a>
 </p>
 
 ---
@@ -68,20 +68,20 @@ flowchart TB
 
 ---
 
-## 技術目錄（10 大分類 · 目前收錄 137 款工具）
+## 技術目錄（10 大分類 · 目前收錄 147 款工具）
 
 | 分類（Bank） | 工具數 | 主要引擎 / Web API | 詳細規格（英文） | 線上開啟 |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 · 影像與圖形** | **15** | Canvas 2D、`createImageBitmap`、自研 EXIF & STORE ZIP 解析 | [01-image.md](docs/tools/01-image.md) | [開啟 ↗](https://ahatools.app/zh-hant/image/) |
+| **01 · 影像與圖形** | **17** | Canvas 2D、`createImageBitmap`、自研 EXIF & STORE ZIP 解析 | [01-image.md](docs/tools/01-image.md) | [開啟 ↗](https://ahatools.app/zh-hant/image/) |
 | **02 · PDF 與文件** | **15** | `pdf-lib`、`@cantoo/pdf-lib`、`pdfjs-dist`（WASM/Worker）、限流佇列 | [02-pdf.md](docs/tools/02-pdf.md) | [開啟 ↗](https://ahatools.app/zh-hant/pdf/) |
 | **03 · 文字與寫作** | **17** | Unicode UTF-8/碼點引擎、輸入法與羅馬字轉換、Web Speech | [03-text.md](docs/tools/03-text.md) | [開啟 ↗](https://ahatools.app/zh-hant/text/) |
-| **04 · 計算與財務** | **18** | `BigInt` 精確有理數、歐幾里得 GCD、Half-up / 銀行家捨入 | [04-calc.md](docs/tools/04-calc.md) | [開啟 ↗](https://ahatools.app/zh-hant/calc/) |
-| **05 · 日期與時間** | **10** | 公曆/ISO 8601 整數計算、KASI 農曆表（`1900–2050`）、`.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [開啟 ↗](https://ahatools.app/zh-hant/datetime/) |
-| **06 · 單位換算** | **10** | `BigInt` 精確分數與分數英吋（SI、IEC、坪、斤/錢、戒圍） | [06-unit.md](docs/tools/06-unit.md) | [開啟 ↗](https://ahatools.app/zh-hant/unit/) |
-| **07 · 專注與健康** | **8** | 目標時間戳記同步、Web Audio 合成、Screen Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [開啟 ↗](https://ahatools.app/zh-hant/focus/) |
+| **04 · 計算與財務** | **20** | `BigInt` 精確有理數、歐幾里得 GCD、Half-up / 銀行家捨入 | [04-calc.md](docs/tools/04-calc.md) | [開啟 ↗](https://ahatools.app/zh-hant/calc/) |
+| **05 · 日期與時間** | **11** | 公曆/ISO 8601 整數計算、KASI 農曆表（`1900–2050`）、`.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [開啟 ↗](https://ahatools.app/zh-hant/datetime/) |
+| **06 · 單位換算** | **11** | `BigInt` 精確分數與分數英吋（SI、IEC、坪、斤/錢、戒圍） | [06-unit.md](docs/tools/06-unit.md) | [開啟 ↗](https://ahatools.app/zh-hant/unit/) |
+| **07 · 專注與健康** | **10** | 目標時間戳記同步、Web Audio 合成、Screen Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [開啟 ↗](https://ahatools.app/zh-hant/focus/) |
 | **08 · 硬體與音訊診斷** | **13** | Web Audio（`0.8` 限幅）、`MediaRecorder`、YIN 音高、`pointerdown` CPS | [08-diagnostics.md](docs/tools/08-diagnostics.md) | [開啟 ↗](https://ahatools.app/zh-hant/diagnostics/) |
-| **09 · 色彩、CSS 與藝術** | **8** | 整數 sRGB、WCAG 2.1 對比度、固定種子 K-means、mm 網格 | [09-color.md](docs/tools/09-color.md) | [開啟 ↗](https://ahatools.app/zh-hant/color/) |
-| **10 · QR、資安與開發** | **23** | `BarcodeDetector` + `zxing-wasm`、Web Crypto AES-GCM/HMAC、RFC/Cron | [10-dev.md](docs/tools/10-dev.md) | [開啟 ↗](https://ahatools.app/zh-hant/dev/) |
+| **09 · 色彩、CSS 與藝術** | **9** | 整數 sRGB、WCAG 2.1 對比度、固定種子 K-means、mm 網格 | [09-color.md](docs/tools/09-color.md) | [開啟 ↗](https://ahatools.app/zh-hant/color/) |
+| **10 · QR、資安與開發** | **24** | `BarcodeDetector` + `zxing-wasm`、Web Crypto AES-GCM/HMAC、RFC/Cron | [10-dev.md](docs/tools/10-dev.md) | [開啟 ↗](https://ahatools.app/zh-hant/dev/) |
 
 ---
 

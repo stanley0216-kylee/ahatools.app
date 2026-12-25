@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>拡張型スイート (137種+ 掲載)</code> · <code>10カテゴリ</code> · <code>PC・タブレット・モバイル対応</code> · <code>読み込み後オフライン動作</code> · <a href="https://ahatools.app/ja/">AhaTools を開く ↗</a>
+  <code>拡張型スイート (147種+ 掲載)</code> · <code>10カテゴリ</code> · <code>PC・タブレット・モバイル対応</code> · <code>読み込み後オフライン動作</code> · <a href="https://ahatools.app/ja/">AhaTools を開く ↗</a>
 </p>
 
 ---
@@ -68,20 +68,20 @@ flowchart TB
 
 ---
 
-## 技術カタログ（10分野 · 現在 137種 掲載）
+## 技術カタログ（10分野 · 現在 147種 掲載）
 
 | 分野（Bank） | ツール数 | 主なエンジン / Web API | 詳細仕様（英語） | ライブ |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 · 画像 & グラフィック** | **15** | Canvas 2D、`createImageBitmap`、独自 EXIF & STORE ZIP パーサー | [01-image.md](docs/tools/01-image.md) | [開く ↗](https://ahatools.app/ja/image/) |
+| **01 · 画像 & グラフィック** | **17** | Canvas 2D、`createImageBitmap`、独自 EXIF & STORE ZIP パーサー | [01-image.md](docs/tools/01-image.md) | [開く ↗](https://ahatools.app/ja/image/) |
 | **02 · PDF & ドキュメント** | **15** | `pdf-lib`、`@cantoo/pdf-lib`、`pdfjs-dist`（WASM/Worker）、制限キュー | [02-pdf.md](docs/tools/02-pdf.md) | [開く ↗](https://ahatools.app/ja/pdf/) |
 | **03 · テキスト & 執筆** | **17** | Unicode UTF-8/コードポイント、IME・ローマ字変換、Web Speech | [03-text.md](docs/tools/03-text.md) | [開く ↗](https://ahatools.app/ja/text/) |
-| **04 · 計算 & 金融** | **18** | `BigInt` 精密有理数演算、ユークリッド互除法、Half-up・銀行丸め | [04-calc.md](docs/tools/04-calc.md) | [開く ↗](https://ahatools.app/ja/calc/) |
-| **05 · 日付 & 時刻** | **10** | 民法暦/ISO 8601 整数演算、KASI 陰暦表（`1900–2050`）、`.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [開く ↗](https://ahatools.app/ja/datetime/) |
-| **06 · 単位変換** | **10** | `BigInt` 精密分数・分数インチ（SI・IEC・坪・斤/銭・指輪サイズ） | [06-unit.md](docs/tools/06-unit.md) | [開く ↗](https://ahatools.app/ja/unit/) |
-| **07 · 集中 & ウェルネス** | **8** | 目標タイムスタンプ同期、Web Audio 合成、Screen Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [開く ↗](https://ahatools.app/ja/focus/) |
+| **04 · 計算 & 金融** | **20** | `BigInt` 精密有理数演算、ユークリッド互除法、Half-up・銀行丸め | [04-calc.md](docs/tools/04-calc.md) | [開く ↗](https://ahatools.app/ja/calc/) |
+| **05 · 日付 & 時刻** | **11** | 民法暦/ISO 8601 整数演算、KASI 陰暦表（`1900–2050`）、`.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [開く ↗](https://ahatools.app/ja/datetime/) |
+| **06 · 単位変換** | **11** | `BigInt` 精密分数・分数インチ（SI・IEC・坪・斤/銭・指輪サイズ） | [06-unit.md](docs/tools/06-unit.md) | [開く ↗](https://ahatools.app/ja/unit/) |
+| **07 · 集中 & ウェルネス** | **10** | 目標タイムスタンプ同期、Web Audio 合成、Screen Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [開く ↗](https://ahatools.app/ja/focus/) |
 | **08 · ハードウェア / 音声診断** | **13** | Web Audio（`0.8` リミッター）、`MediaRecorder`、YIN 音程、`pointerdown` CPS | [08-diagnostics.md](docs/tools/08-diagnostics.md) | [開く ↗](https://ahatools.app/ja/diagnostics/) |
-| **09 · カラー・CSS・アート** | **8** | 整数 sRGB、WCAG 2.1 コントラスト、シード K-means、mm 方眼 | [09-color.md](docs/tools/09-color.md) | [開く ↗](https://ahatools.app/ja/color/) |
-| **10 · QR・セキュリティ・開発** | **23** | `BarcodeDetector`＋`zxing-wasm`、Web Crypto AES-GCM/HMAC、RFC/Cron | [10-dev.md](docs/tools/10-dev.md) | [開く ↗](https://ahatools.app/ja/dev/) |
+| **09 · カラー・CSS・アート** | **9** | 整数 sRGB、WCAG 2.1 コントラスト、シード K-means、mm 方眼 | [09-color.md](docs/tools/09-color.md) | [開く ↗](https://ahatools.app/ja/color/) |
+| **10 · QR・セキュリティ・開発** | **24** | `BarcodeDetector`＋`zxing-wasm`、Web Crypto AES-GCM/HMAC、RFC/Cron | [10-dev.md](docs/tools/10-dev.md) | [開く ↗](https://ahatools.app/ja/dev/) |
 
 ---
 

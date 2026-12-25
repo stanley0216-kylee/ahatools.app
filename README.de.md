@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>Wachsende Suite (137+ Tools dokumentiert)</code> · <code>10 Kategorien</code> · <code>PC · Tablet · Mobil</code> · <code>Offline nach dem Laden</code> · <a href="https://ahatools.app/de/">AhaTools öffnen ↗</a>
+  <code>Wachsende Suite (147+ Tools dokumentiert)</code> · <code>10 Kategorien</code> · <code>PC · Tablet · Mobil</code> · <code>Offline nach dem Laden</code> · <a href="https://ahatools.app/de/">AhaTools öffnen ↗</a>
 </p>
 
 ---
@@ -68,20 +68,20 @@ flowchart TB
 
 ---
 
-## Technischer Katalog (10 Bereiche · derzeit 137 Tools)
+## Technischer Katalog (10 Bereiche · derzeit 147 Tools)
 
 | Bereich (Bank) | Tools | Haupt-Engines / Web-APIs | Detailspezifikation (EN) | Live |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 · Bild & Grafik** | **15** | Canvas 2D, `createImageBitmap`, eigene `EXIF`- & `STORE ZIP`-Parser | [01-image.md](docs/tools/01-image.md) | [Öffnen ↗](https://ahatools.app/de/image/) |
+| **01 · Bild & Grafik** | **17** | Canvas 2D, `createImageBitmap`, eigene `EXIF`- & `STORE ZIP`-Parser | [01-image.md](docs/tools/01-image.md) | [Öffnen ↗](https://ahatools.app/de/image/) |
 | **02 · PDF & Dokumente** | **15** | `pdf-lib`, `@cantoo/pdf-lib`, `pdfjs-dist` (WASM/Worker), Queue | [02-pdf.md](docs/tools/02-pdf.md) | [Öffnen ↗](https://ahatools.app/de/pdf/) |
 | **03 · Text & Schreiben** | **17** | Unicode UTF-8/Codepoints, IME & Romanisierung, Web Speech | [03-text.md](docs/tools/03-text.md) | [Öffnen ↗](https://ahatools.app/de/text/) |
-| **04 · Rechner & Finanzen** | **18** | Exakte `BigInt`-Brüche, euklidischer GGT, Half-up-/Banker-Rundung | [04-calc.md](docs/tools/04-calc.md) | [Öffnen ↗](https://ahatools.app/de/calc/) |
-| **05 · Datum & Zeit** | **10** | Reine Kalender-/ISO-8601-Mathematik, KASI-Mondkalender, `.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [Öffnen ↗](https://ahatools.app/de/datetime/) |
-| **06 · Einheitenrechner** | **10** | Exakte `BigInt`-Brüche & Bruch-Zoll (SI, IEC, korean. Maße, Ringe) | [06-unit.md](docs/tools/06-unit.md) | [Öffnen ↗](https://ahatools.app/de/unit/) |
-| **07 · Fokus & Timer** | **8** | Ziel-Zeitstempel-Synchronisation, Web Audio, Screen Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [Öffnen ↗](https://ahatools.app/de/focus/) |
+| **04 · Rechner & Finanzen** | **20** | Exakte `BigInt`-Brüche, euklidischer GGT, Half-up-/Banker-Rundung | [04-calc.md](docs/tools/04-calc.md) | [Öffnen ↗](https://ahatools.app/de/calc/) |
+| **05 · Datum & Zeit** | **11** | Reine Kalender-/ISO-8601-Mathematik, KASI-Mondkalender, `.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [Öffnen ↗](https://ahatools.app/de/datetime/) |
+| **06 · Einheitenrechner** | **11** | Exakte `BigInt`-Brüche & Bruch-Zoll (SI, IEC, korean. Maße, Ringe) | [06-unit.md](docs/tools/06-unit.md) | [Öffnen ↗](https://ahatools.app/de/unit/) |
+| **07 · Fokus & Timer** | **10** | Ziel-Zeitstempel-Synchronisation, Web Audio, Screen Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [Öffnen ↗](https://ahatools.app/de/focus/) |
 | **08 · Hardware- & Audiotests** | **13** | Web Audio (`<= 0.8`), `MediaRecorder`, YIN-Tuner, `pointerdown`-CPS | [08-diagnostics.md](docs/tools/08-diagnostics.md) | [Öffnen ↗](https://ahatools.app/de/diagnostics/) |
-| **09 · Farbe, CSS & Art** | **8** | Ganzzahliges sRGB, WCAG 2.1, Seed-K-means, mm-Raster | [09-color.md](docs/tools/09-color.md) | [Öffnen ↗](https://ahatools.app/de/color/) |
-| **10 · QR, Sicherheit & Dev** | **23** | `BarcodeDetector` + `zxing-wasm`, Web Crypto, RFC-/Cron-Parser | [10-dev.md](docs/tools/10-dev.md) | [Öffnen ↗](https://ahatools.app/de/dev/) |
+| **09 · Farbe, CSS & Art** | **9** | Ganzzahliges sRGB, WCAG 2.1, Seed-K-means, mm-Raster | [09-color.md](docs/tools/09-color.md) | [Öffnen ↗](https://ahatools.app/de/color/) |
+| **10 · QR, Sicherheit & Dev** | **24** | `BarcodeDetector` + `zxing-wasm`, Web Crypto, RFC-/Cron-Parser | [10-dev.md](docs/tools/10-dev.md) | [Öffnen ↗](https://ahatools.app/de/dev/) |
 
 ---
 

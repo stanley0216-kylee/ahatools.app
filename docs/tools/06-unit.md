@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Unit & Measurement Converters (`unit` — 10 Tools)
+# Unit & Measurement Converters (`unit` — 11 Tools)
 
-All 10 converters execute via **exact `BigInt` decimal fractions** (`lib/units/factors` and `BigInt` arithmetic) with user-selectable rounding width (`<= 3` decimal places where configurable). Every numeric box accepts plain ASCII decimals up to **16 characters** (`<= 6` integer digits and `<= 6` fractional digits; commas, scientific notation, and inline unit suffixes are refused cleanly instead of misparsed).
+All 11 converters execute via **exact `BigInt` decimal fractions** (`lib/units/factors` and `BigInt` arithmetic) with user-selectable rounding width (`<= 3` decimal places where configurable). Every numeric box accepts plain ASCII decimals up to **16 characters** (`<= 6` integer digits and `<= 6` fractional digits; commas, scientific notation, and inline unit suffixes are refused cleanly instead of misparsed).
 
 ## Quick Index
 
@@ -18,6 +18,7 @@ All 10 converters execute via **exact `BigInt` decimal fractions** (`lib/units/f
 | `MOD-066` | [Shoe Size Converter](#8-shoe-size-converter-mod-066) | `BigInt` exact formula mapper | Korean mm ↔ US M/W, UK, EU, JP (`>= 200 mm`) | [Open](https://ahatools.app/en/tools/clothing-shoe-size-chart/) |
 | `MOD-166` | [Fraction Inch Calculator](#9-fraction-inch-calculator-mod-166) | `BigInt` rational inch arithmetic | 9-digit parts, 40 chars, 12-in ruler | [Open](https://ahatools.app/en/tools/fraction-inch-calculator/) |
 | `MOD-180` | [Ring Size Converter](#10-ring-size-converter-mod-180) | Pure formula + KR/EU/US charts | Value `> 0` to `1,000`, 16 chars | [Open](https://ahatools.app/en/tools/ring-size-converter/) |
+| `MOD-173` | [Tire Size Calculator](#11-tire-size-calculator-mod-173) | `BigInt` rational (`lib/math/rational`, `lib/units/factors`) | `100–400 mm`, `20–100%`, `10–26 in` | [Open](https://ahatools.app/en/tools/tire-size-calculator/) |
 
 ---
 
@@ -147,4 +148,17 @@ Convert one circumference or diameter measurement into KR, EU, and US ring sizes
 - **Standards & Processing Rules:** Maps circumference/diameter (e.g., `54 mm` → KR 13, EU 54, US 6 3/4) with exact and quarter-step values; shows KR 2–13 reference chart computed live and discloses belt conventions (jeans `+2 in`, tailor `+15 cm`).
 - **Input Caps & Refusal Policy:** Values **`> 0` up to `1,000`**, max **16 characters**; derived values displayed to **2 decimal places**. **2 named refusals** (`notNumber`, `outOfRange`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-ring-size-converter.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 11. Tire Size Calculator (`MOD-173`)
+> **Live:** [https://ahatools.app/en/tools/tire-size-calculator/](https://ahatools.app/en/tools/tire-size-calculator/) · **KR:** 타이어 사이즈 계산기
+
+Compare current and replacement tire sizes (e.g. `225/45R17`) on exact `BigInt` rationals built from the defined `25.4 mm` inch, outputting overall diameter, sidewall height, percentage difference, `±3%` fitment badge, and a 6-speed speedometer error table.
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational` + `lib/units/factors`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Computes `sidewall = width × aspect / 100`, `rim = inches × 127/5 mm`, and `diameter = rim + 2 × sidewall` with zero intermediate rounding; decides the **±3% upsizing fitment badge** by exact integer cross-multiplication before rounding display values (`2 dp` mm, `6 dp` %, `1 dp` speed); prints speedometer error tables across `30/50/60/80/100/120 km/h` or `20/30/40/50/60/70 mph`.
+- **Input Caps & Refusal Policy:** Section width **`100–400 mm`**, aspect ratio **`20–100%`**, rim **`10–26 in`**, max **40 chars** per field, **10 fraction digits**. **8 named refusals** (`empty`, `tooLong`, `badUnit`, `notNumeric`, `tooPrecise`, `badWidth`, `badAspect`, `badRim`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-tire-size-calculator.txt`.
 - **Device Compatibility:** Full support across desktop and mobile browsers.

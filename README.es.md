@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <code>Suite en expansión (137+ herramientas documentadas)</code> · <code>10 categorías</code> · <code>PC · Tablet · Móvil</code> · <code>Sin conexión tras la carga</code> · <a href="https://ahatools.app/es/">Abrir AhaTools ↗</a>
+  <code>Suite en expansión (147+ herramientas documentadas)</code> · <code>10 categorías</code> · <code>PC · Tablet · Móvil</code> · <code>Sin conexión tras la carga</code> · <a href="https://ahatools.app/es/">Abrir AhaTools ↗</a>
 </p>
 
 ---
@@ -68,20 +68,20 @@ flowchart TB
 
 ---
 
-## Catálogo técnico (10 categorías · 137 herramientas actuales)
+## Catálogo técnico (10 categorías · 147 herramientas actuales)
 
 | Categoría (Bank) | Herramientas | Motores / API web principales | Especificación (EN) | En vivo |
 | :--- | :---: | :--- | :--- | :--- |
-| **01 · Imagen y gráficos** | **15** | Canvas 2D, `createImageBitmap`, parsers `EXIF` y `STORE ZIP` propios | [01-image.md](docs/tools/01-image.md) | [Abrir ↗](https://ahatools.app/es/image/) |
+| **01 · Imagen y gráficos** | **17** | Canvas 2D, `createImageBitmap`, parsers `EXIF` y `STORE ZIP` propios | [01-image.md](docs/tools/01-image.md) | [Abrir ↗](https://ahatools.app/es/image/) |
 | **02 · PDF y documentos** | **15** | `pdf-lib`, `@cantoo/pdf-lib`, `pdfjs-dist` (WASM/Worker), cola limitada | [02-pdf.md](docs/tools/02-pdf.md) | [Abrir ↗](https://ahatools.app/es/pdf/) |
 | **03 · Texto y escritura** | **17** | Motores Unicode UTF-8/puntos de código, IME y romanización, Web Speech | [03-text.md](docs/tools/03-text.md) | [Abrir ↗](https://ahatools.app/es/text/) |
-| **04 · Cálculo y finanzas** | **18** | Aritmética racional exacta `BigInt`, MCD euclidiano, Half-up / bancario | [04-calc.md](docs/tools/04-calc.md) | [Abrir ↗](https://ahatools.app/es/calc/) |
-| **05 · Fecha y hora** | **10** | Matemática civil/ISO 8601, tabla lunar KASI (`1900–2050`), `.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [Abrir ↗](https://ahatools.app/es/datetime/) |
-| **06 · Conversores de unidades** | **10** | Fracciones exactas `BigInt` y pulgadas fraccionarias (SI, IEC, tallas) | [06-unit.md](docs/tools/06-unit.md) | [Abrir ↗](https://ahatools.app/es/unit/) |
-| **07 · Concentración y bienestar** | **8** | Temporizadores sincronizados al reloj objetivo, Web Audio, Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [Abrir ↗](https://ahatools.app/es/focus/) |
+| **04 · Cálculo y finanzas** | **20** | Aritmética racional exacta `BigInt`, MCD euclidiano, Half-up / bancario | [04-calc.md](docs/tools/04-calc.md) | [Abrir ↗](https://ahatools.app/es/calc/) |
+| **05 · Fecha y hora** | **11** | Matemática civil/ISO 8601, tabla lunar KASI (`1900–2050`), `.ics` | [05-datetime.md](docs/tools/05-datetime.md) | [Abrir ↗](https://ahatools.app/es/datetime/) |
+| **06 · Conversores de unidades** | **11** | Fracciones exactas `BigInt` y pulgadas fraccionarias (SI, IEC, tallas) | [06-unit.md](docs/tools/06-unit.md) | [Abrir ↗](https://ahatools.app/es/unit/) |
+| **07 · Concentración y bienestar** | **10** | Temporizadores sincronizados al reloj objetivo, Web Audio, Wake Lock | [07-focus.md](docs/tools/07-focus.md) | [Abrir ↗](https://ahatools.app/es/focus/) |
 | **08 · Diagnóstico de hardware** | **13** | Web Audio (`<= 0.8`), `MediaRecorder`, afinador YIN, CPS `pointerdown` | [08-diagnostics.md](docs/tools/08-diagnostics.md) | [Abrir ↗](https://ahatools.app/es/diagnostics/) |
-| **09 · Color, CSS y arte** | **8** | sRGB entero, contraste WCAG 2.1, K-means con semilla, cuadrícula mm | [09-color.md](docs/tools/09-color.md) | [Abrir ↗](https://ahatools.app/es/color/) |
-| **10 · QR, seguridad y dev** | **23** | `BarcodeDetector` + `zxing-wasm`, Web Crypto, parsers RFC/Cron | [10-dev.md](docs/tools/10-dev.md) | [Abrir ↗](https://ahatools.app/es/dev/) |
+| **09 · Color, CSS y arte** | **9** | sRGB entero, contraste WCAG 2.1, K-means con semilla, cuadrícula mm | [09-color.md](docs/tools/09-color.md) | [Abrir ↗](https://ahatools.app/es/color/) |
+| **10 · QR, seguridad y dev** | **24** | `BarcodeDetector` + `zxing-wasm`, Web Crypto, parsers RFC/Cron | [10-dev.md](docs/tools/10-dev.md) | [Abrir ↗](https://ahatools.app/es/dev/) |
 
 ---
 

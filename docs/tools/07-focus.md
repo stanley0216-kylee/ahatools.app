@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Determinism & Arithmetic](../architecture/determinism-arithmetic.md)
 
-# Focus, Timers & Wellness Utilities (`focus` — 8 Tools)
+# Focus, Timers & Wellness Utilities (`focus` — 10 Tools)
 
-All 8 focus, breathing, noise synthesis, and tally tools compute schedules cleanly from **wall-clock timestamps (`BigInt` / integer millisecond diffs)** rather than throttled `setInterval` ticks — so backgrounded, sleeping, or reloaded browser tabs catch up accurately (bounded at `86,400,000 ms` / 24 h catchup). Background audio/timers continue running across tab switches on the multi-tab deck while storing **only settings/state keys (`at.*.v1`) locally**.
+All 10 focus, breathing, noise synthesis, flashcard, nutrition, and tally tools compute schedules cleanly from **wall-clock timestamps (`BigInt` / integer millisecond diffs)** or exact `BigInt` rationals — so backgrounded, sleeping, or reloaded browser tabs catch up accurately (bounded at `86,400,000 ms` / 24 h catchup). Background audio/timers continue running across tab switches on the multi-tab deck while storing **only settings/state keys (`at.*.v1`) locally**.
 
 ## Quick Index
 
@@ -16,6 +16,8 @@ All 8 focus, breathing, noise synthesis, and tally tools compute schedules clean
 | `MOD-072` | [Eye Rest Timer](#6-eye-rest-timer-mod-072) | 20-20-20 real-deadline tracker, Web Audio | `at.ert.v1` | [Open](https://ahatools.app/en/tools/eye-rest-timer/) |
 | `MOD-073` | [Tally Counter](#7-tally-counter-mod-073) | Integer / `BigInt` multi-channel counter | `at.tally.v1` | [Open](https://ahatools.app/en/tools/tally-counter/) |
 | `MOD-216` | [Countdown Timer](#8-countdown-timer-mod-216) | Target-timestamp clock math, Web Audio | `at.cdt.v1` | [Open](https://ahatools.app/en/tools/countdown-timer/) |
+| `MOD-197` | [Flashcard Maker](#9-flashcard-maker-mod-197) | RFC 4180 CSV (`lib/text/csv`) + mulberry32 shuffle | *(none — RAM only)* | [Open](https://ahatools.app/en/tools/local-flashcard-maker/) |
+| `MOD-221` | [Macro Split Calculator](#10-macro-split-calculator-mod-221) | `BigInt` exact rational (`lib/math/rational`) Atwater 4/4/9 | *(none — RAM only)* | [Open](https://ahatools.app/en/tools/macro-split-calculator/) |
 
 ---
 
@@ -120,3 +122,29 @@ Drift-free countdown to any duration (up to `99:59:59`) or validated local deadl
 - **Input Caps & Refusal Policy:** Duration up to **`99:59:59`** (`359,999,000 ms`), deadlines **`2000-01-01` to `2100-12-31`** (leap-year validated) & strict 24-hour `HH:MM`, max **40 chars** per field. **8 named refusals** (`empty`, `tooLong`, `notNumeric`, `notInteger`, `outOfRange`, `zeroDuration`, `badDate`, `badTime`).
 - **Storage & Privacy Boundary:** Persists mode, input numbers, and mute toggle only under **`at.cdt.v1`**; active running sessions never persist and clear on reload.
 - **Device Compatibility:** Reliable across desktop and mobile tabs; exports summary as `ahatools-countdown-timer.txt`.
+
+---
+
+## 9. Flashcard Maker (`MOD-197`)
+> **Live:** [https://ahatools.app/en/tools/local-flashcard-maker/](https://ahatools.app/en/tools/local-flashcard-maker/) · **KR:** 플래시카드 생성기
+
+Build a study deck from pasted RFC 4180 CSV rows, flip and navigate cards cleanly, shuffle reproducibly with a visible integer seed, and export/re-import strict JSON decks entirely in RAM.
+
+- **Execution Engine / Web API:** RFC 4180 CSV parser (`lib/text/csv`) + deterministic `mulberry32` Fisher-Yates shuffle + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Reads front/back pairs across four delimiters with full quote escaping; shuffles cards deterministically from the visible seed (`0` to `4,294,967,295`, default `2026`); enforces strict JSON deck schema (`EXPORT_VERSION = 1`) on round-trip imports.
+- **Input Caps & Refusal Policy:** Up to **500 cards**, **2,000 chars** per card side, **200,000 bytes** CSV text. **11 named refusals** (`empty`, `tooLarge`, `tooManyRows`, `unterminatedQuote`, `badQuote`, `badDelimiter`, `tooLong`, `missingBack`, `tooManyColumns`, `badSeed`, `badImport`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only — **zero `localStorage` / `sessionStorage`** writes; exports as `ahatools-flashcards.json`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.
+
+---
+
+## 10. Macro Split Calculator (`MOD-221`)
+> **Live:** [https://ahatools.app/en/tools/macro-split-calculator/](https://ahatools.app/en/tools/macro-split-calculator/) · **KR:** 탄단지 비율 계산기
+
+Split a daily calorie target into protein, carbohydrate, and fat grams using exact Atwater `4 / 4 / 9 kcal/g` fractions, with transparent ratio renormalization and per-meal splits (`1–8` meals).
+
+- **Execution Engine / Web API:** `BigInt` exact rational arithmetic (`lib/math/rational`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Keeps every macro share as an exact rational until final print (`4 kcal/g` protein, `4 kcal/g` carbs, `9 kcal/g` fat); explicitly discloses renormalized ratios whenever entered percentages do not sum to `100%`; formats grams (`1 dp`), percentages (`2 dp`), and kcal (`6 dp`).
+- **Input Caps & Refusal Policy:** Calories **`1–20,000 kcal`**, shares **`0–100`** each (sum `> 0`), **`1–8` meals**, max **40 chars** per field (`15` int / `10` frac digits). **8 named refusals** (`empty`, `tooLong`, `notNumeric`, `tooPrecise`, `badCalories`, `badMeals`, `badRatio`, `zeroSum`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-macro-split-calculator.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers.

@@ -1,8 +1,8 @@
 [← Back to README](../../README.md) · [Architecture: Zero-Upload Security](../architecture/zero-upload-security.md)
 
-# QR, Security, Developer & Simulation Benches (`dev` — 23 Tools)
+# QR, Security, Developer & Simulation Benches (`dev` — 24 Tools)
 
-The 23 developer, encoding, crypto, formatting, SEO, finance, and human/timing benches enforce strict specification parsing, Web Crypto randomness, exact integer arithmetic, and bounded **`<= 128 B` – `2 KiB` settings-only storage keys** (never persisting payloads, secrets, URLs, or financial numbers).
+The 24 developer, encoding, crypto, formatting, SEO, finance, and human/timing benches enforce strict specification parsing, Web Crypto randomness, exact integer arithmetic, and bounded **`<= 128 B` – `2 KiB` settings-only storage keys** (never persisting payloads, secrets, URLs, or financial numbers).
 
 ## Quick Index
 
@@ -31,6 +31,7 @@ The 23 developer, encoding, crypto, formatting, SEO, finance, and human/timing b
 | `MOD-111` | [Memory Pattern Test](#21-memory-pattern-test-mod-111) | Crypto seed → deterministic grid walk & Half-up stats | `at.mp.v1` | [Open](https://ahatools.app/en/tools/memory-pattern-test/) |
 | `MOD-112` | [Morse Code Translator](#22-morse-code-translator-mod-112) | ITU-R M.1677-1 + PARIS ms ledger + 600 Hz Web Audio | `at.mc.v1` | [Open](https://ahatools.app/en/tools/morse-code-translator/) |
 | `MOD-146` | [Cron Expression Parser](#23-cron-expression-parser-mod-146) | Pure 5/6-field Vixie-cron scanner (UTC & KST) | *(none)* | [Open](https://ahatools.app/en/tools/cron-expression-parser/) |
+| `MOD-150` | [SQL Formatter](#24-sql-formatter-mod-150) | Pure tokenizer (MySQL/Postgres/SQLite), format & minify | *(none)* | [Open](https://ahatools.app/en/tools/sql-formatter/) |
 
 ---
 
@@ -329,4 +330,17 @@ Parse any 5- or 6-field cron expression and compute the next ten run times simul
 - **Standards & Processing Rules:** Implements classic Vixie-cron **DOM OR DOW** semantics when both fields are restricted; supports steps, ranges, comma lists, `7` as Sunday, named months (`JAN–DEC`), named weekdays (`SUN–SAT`), and exclusive start moment (explicit one-click `Use current time` avoids silent clock dependency).
 - **Input Caps & Refusal Policy:** Expressions up to **96 characters**, start moment (`YYYY-MM-DD HH:MM`) up to **32 characters**, scans up to **12 years ahead** for 10 upcoming runs (minute precision in 5-field, second precision in 6-field). **8 named refusals** (`tooLong`, `badFieldCount`, `badToken`, `outOfRange`, `badRange`, `stepZero`, `never`, `badFrom`).
 - **Storage & Privacy Boundary:** Ephemeral RAM only (`0` bytes persisted); zero uploads; exports as `ahatools-cron-expression-parser.txt`.
+- **Device Compatibility:** Full support across desktop and mobile browsers, offline after load.
+
+---
+
+## 24. SQL Formatter (`MOD-150`)
+> **Live:** [https://ahatools.app/en/tools/sql-formatter/](https://ahatools.app/en/tools/sql-formatter/) · **KR:** SQL 포맷터
+
+Format messy SQL statements into readable clause-per-line queries or minify to one line using a hand-written zero-dependency tokenizer that preserves literals, quoted identifiers, and comments byte-for-byte.
+
+- **Execution Engine / Web API:** Pure hand-written SQL tokenizer/formatter (`mysql`, `postgres`, `sqlite`) + File / Blob / Clipboard APIs.
+- **Standards & Processing Rules:** Merges multi-word SQL clause phrases longest-match first (e.g. `GROUP BY`, `LEFT OUTER JOIN`, `INSERT INTO`); guarantees byte-verbatim preservation of string literals, quoted identifiers, and SQL comments; explicitly states token-stream formatting (no full AST dialect guarantee).
+- **Input Caps & Refusal Policy:** Up to **65,536 bytes** of input, **20,000 merged tokens**, 3 dialects (`mysql`, `postgres`, `sqlite`), 2 modes (`format`, `minify`). **10 named refusals** (`empty`, `tooLong`, `badDialect`, `badMode`, `tooManyTokens`, `unterminatedString`, `unterminatedIdent`, `unterminatedComment`, `badChar`, `unbalancedParens`).
+- **Storage & Privacy Boundary:** Ephemeral RAM only; zero uploads; exports as `ahatools-sql-formatter.sql`.
 - **Device Compatibility:** Full support across desktop and mobile browsers, offline after load.
